@@ -49,14 +49,14 @@ Most student work ends up as a static screenshot in a lab report. I prefer keepi
 
 | Repository | What it does | Stack |
 | --- | --- | --- |
-| [**Code&Paint**](https://github.com/mahik504/Code-and-Paint) | Visual generative coding studio (`v5.0.0`) that turns images, video, camera feeds, or 3D models into organic brushstrokes while typing the live JavaScript beside the canvas. | `HTML5 · Canvas2D · WebGL 2` |
-| [**Code&Colors**](https://github.com/mahik504/Code-Colors) | Algorithmic painting workstation with 48 tactile brush suites, audio-reactive strokes, and Three.js / WebGL 2 relief shaders ([live deployment](https://code-colors.vercel.app)). | `HTML5 · Three.js · WebGL 2` |
-| [**LYRA**](https://github.com/mahik504/lyra) | Local-first personal AI operator wrapped around a procedural React Three Fiber orb with an Obsidian vault workspace and preview-first permissions. | `TypeScript · Next.js · R3F` |
-| [**lyra-local-assistant**](https://github.com/mahik504/lyra-local-assistant) | Companion local operating layer preserving the Three.js orb and optional MediaPipe hand tracking alongside task and daily-note workflows. | `TypeScript · Next.js · Three.js` |
-| [**ttb-agro**](https://github.com/mahik504/ttb-agro) | B2B agricultural procurement and sourcing platform connecting domestic growers and international corridors to organized retail. | `TypeScript · React 18 · Vite` |
+| [**Code&Paint**](https://github.com/mahik504/Code-and-Paint) | Visual generative coding studio (`v5.0.0`) that turns images, video, camera feeds, or 3D models into organic brushstrokes while typing the live JavaScript beside the canvas. | `HTML5, Canvas2D, WebGL` |
+| [**Code&Colors**](https://github.com/mahik504/Code-Colors) | Algorithmic painting workstation with 48 tactile brush suites, audio-reactive strokes, and Three.js / WebGL 2 relief shaders ([live deployment](https://code-colors.vercel.app)). | `HTML5, Three.js, WebGL` |
+| [**LYRA**](https://github.com/mahik504/lyra) | Local-first personal AI operator wrapped around a procedural React Three Fiber orb with an Obsidian vault workspace and preview-first permissions. | `TypeScript, Next.js, R3F` |
+| [**lyra-local-assistant**](https://github.com/mahik504/lyra-local-assistant) | Companion local operating layer preserving the Three.js orb and optional MediaPipe hand tracking alongside task and daily-note workflows. | `TypeScript, Next.js, Three.js` |
+| [**ttb-agro**](https://github.com/mahik504/ttb-agro) | B2B agricultural procurement and sourcing platform connecting domestic growers and international corridors to organized retail. | `TypeScript, React, Vite` |
 | [**AirLens**](https://github.com/mahik504/AirLens) | Python desktop data-visualization dashboard exploring Indian city AQI across overview, city explorer, multi-city comparison, and trend tabs. | `Python` |
-| [**Evocentric**](https://github.com/aryan-dani/Evocentric) | EV-charging operations platform built with [Aryan Dani](https://github.com/aryan-dani) that grew far past its original DBMS project scope. | `TypeScript · SQL` |
-| [**dsa**](https://github.com/mahik504/dsa) | LeetCode and HackerRank problem writeups kept strictly to solutions I can derive and explain without notes. | `Python · C++` |
+| [**Evocentric**](https://github.com/aryan-dani/Evocentric) | EV-charging operations platform built with [Aryan Dani](https://github.com/aryan-dani) that grew far past its original DBMS project scope. | `TypeScript, SQL` |
+| [**dsa**](https://github.com/mahik504/dsa) | LeetCode and HackerRank problem writeups kept strictly to solutions I can derive and explain without notes. | `Python, C++` |
 
 If you want to collaborate or talk through any repository here, open an issue or send a note.
 

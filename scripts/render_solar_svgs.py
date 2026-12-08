@@ -187,13 +187,16 @@ def render_orbits(telemetry: dict, contrib: dict, static: bool) -> str:
 
     css = """
     @keyframes cometFade { 0% { opacity: 0; } 8% { opacity: 1; } 68% { opacity: 1; } 82% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes orbitReveal { from { opacity: 0; } to { opacity: 1; } }
     .comet { opacity: 0; animation: cometFade 11s linear infinite; }
+    .planets-layer { opacity: 0; animation: orbitReveal 0.45s ease-out 0.35s forwards; }
     @media (prefers-reduced-motion: reduce) {
       .comet { animation: none !important; opacity: 0.75 !important; }
+      .planets-layer { animation: none !important; opacity: 1 !important; }
     }
     """
     if static:
-        css = ".comet { opacity: 0.9 !important; }"
+        css = ".comet { opacity: 0.9 !important; } .planets-layer { opacity: 1 !important; }"
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
@@ -313,7 +316,8 @@ def render_orbits(telemetry: dict, contrib: dict, static: bool) -> str:
     )
     parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="39.5" fill="none" stroke="{GOLD}" stroke-width="2.5"/>')
 
-    # Orbiting Project Planets with spinning Language Moons
+    # Orbiting Project Planets with spinning Language Moons (hidden during first 0.35s SMIL layout tick)
+    parts.append('<g class="planets-layer">')
     static_angles = [-155, -28, 35, 138, -95, 198]
     for idx, p in enumerate(planets):
         rx, ry = orbit_radii[idx]
@@ -381,6 +385,7 @@ def render_orbits(telemetry: dict, contrib: dict, static: bool) -> str:
                 f'</animateMotion></g>'
             )
 
+    parts.append('</g>')
     # Bottom bar with legend + moon color key
     parts.append(f'<text x="26" y="{h - 17}" fill="{MUTED}" font-family="{MONO}" font-size="10">github.com/{escape(telemetry["username"])}</text>')
     key_items = [("PY", "#3b82f6"), ("TS", "#3178c6"), ("GO", "#00add8"), ("JS", "#f7df1e"), ("WEB", "#e34f26")]
@@ -544,16 +549,16 @@ def moon_schematic(kind: str, x: float, y: float, w: float, h: float, static: bo
             f'fill="none" stroke="{CYAN}" stroke-width="1.9" stroke-linecap="round"/>'
         )
         # 3 experts -> softmax bar
-        experts = [("CNN", 14, "#38bdf8"), ("TRF", 20, "#818cf8"), ("PHY", 12, GOLD)]
+        experts = [("CNN", 13, "#38bdf8"), ("TRF", 18, "#818cf8"), ("PHY", 12, GOLD)]
         exp_svg = ""
-        ex = x + 12
+        ex = x + 10
         for elabel, ew, ecol in experts:
             exp_svg += (
                 f'<rect x="{ex}" y="{y+61}" width="{ew}" height="4.5" rx="2" fill="{ecol}" opacity="0.9"/>'
-                f'<text x="{ex + ew/2}" y="{y+75}" fill="{MUTED}" font-family="{MONO}" font-size="6.8" text-anchor="middle">{elabel}</text>'
+                f'<text x="{ex + ew/2}" y="{y+75}" fill="{MUTED}" font-family="{MONO}" font-size="6.4" text-anchor="middle">{elabel}</text>'
             )
-            ex += ew + 7
-        exp_svg += f'<text x="{x+w-9}" y="{y+75}" fill="{GOLD}" font-family="{MONO}" font-size="7.2" text-anchor="end">&#8594; gate</text>'
+            ex += ew + 6
+        exp_svg += f'<text x="{x+w-10}" y="{y+75}" fill="{GOLD}" font-family="{MONO}" font-size="6.4" text-anchor="end">&#8594; MoE</text>'
         return (
             box
             + f'<circle cx="{star_x}" cy="{star_y}" r="7.5" fill="{GOLD}" opacity="0.92"/>'
