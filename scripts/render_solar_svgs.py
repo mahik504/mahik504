@@ -32,8 +32,9 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 ASSETS = os.path.join(ROOT, "assets")
 DATA = os.path.join(ROOT, "data")
 
-SANS = "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace"
+DISPLAY = "'SF Pro Display', 'Segoe UI Variable Display', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+SANS = "'SF Pro Text', 'Segoe UI Variable Text', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+MONO = "'Cascadia Mono', 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 
 # Obsidian Glass & Interstellar Palette (refined neutrals + disciplined accents)
 BG_DEEP = "#070a12"
@@ -49,12 +50,12 @@ CYAN = "#38bdf8"       # Ice Cyan
 INDIGO = "#6366f1"
 
 ORBIT_RADII = [
-    (132, 78),
-    (178, 100),
-    (224, 122),
-    (270, 144),
-    (316, 166),
-    (362, 188),
+    (134, 82),
+    (182, 108),
+    (230, 134),
+    (278, 160),
+    (326, 186),
+    (374, 212),
 ]
 
 LANG_META = {
@@ -280,8 +281,8 @@ def kuiper_belt_svg(cx: float, cy: float, static: bool) -> str:
     dots = []
     for idx in range(44):
         ang = rng.uniform(0, 2 * math.pi)
-        rx = rng.uniform(332, 348)
-        ry = rx * 0.525
+        rx = rng.uniform(344, 362)
+        ry = rx * 0.566
         px = cx + rx * math.cos(ang)
         py = cy + ry * math.sin(ang)
         r = rng.uniform(0.65, 1.35)
@@ -298,9 +299,9 @@ def kuiper_belt_svg(cx: float, cy: float, static: bool) -> str:
 
 
 def render_orbits(telemetry: dict, contrib: dict, static: bool) -> str:
-    """Compact Interstellar hero: Gargantua lensing Sun, 6 spaced orbits, moons & Kuiper belt."""
-    w, h = 880, 516
-    cx, cy = 440.0, 260.0
+    """Full-scale Interstellar hero: Gargantua lensing Sun, 6 spaced orbits, moons & Kuiper belt."""
+    w, h = 880, 550
+    cx, cy = 440.0, 278.0
     avatar_b64 = sun_portrait_b64()
     planets = telemetry.get("orbit_planets", [])[:6]
     comets = telemetry.get("comets", [])[:3]
@@ -334,32 +335,32 @@ def render_orbits(telemetry: dict, contrib: dict, static: bool) -> str:
         f'width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
         f'aria-label="Mahaveer Singh Gehlot Solar System">',
         f'<style>{css}</style>',
-        card_shell(w, h, 18, "orbitbg", 136, 504, static=static, glitter=True, twinkle=True),
+        card_shell(w, h, 18, "orbitbg", 148, 504, static=static, glitter=True, twinkle=True),
         '<defs>',
         '<radialGradient id="gargantuaCorona" cx="50%" cy="50%" r="50%">'
-        '<stop offset="0%" stop-color="#fffdf1" stop-opacity="0.52"/>'
-        '<stop offset="40%" stop-color="#f3b93f" stop-opacity="0.24"/>'
-        '<stop offset="74%" stop-color="#c86400" stop-opacity="0.06"/>'
+        '<stop offset="0%" stop-color="#fffdf1" stop-opacity="0.54"/>'
+        '<stop offset="40%" stop-color="#f3b93f" stop-opacity="0.26"/>'
+        '<stop offset="74%" stop-color="#c86400" stop-opacity="0.07"/>'
         '<stop offset="100%" stop-color="#070a12" stop-opacity="0"/>'
         '</radialGradient>',
         '<linearGradient id="accretionArc" x1="0" y1="0" x2="1" y2="0">'
-        '<stop offset="0%" stop-color="#c86400" stop-opacity="0.05"/>'
-        '<stop offset="30%" stop-color="#f3b93f" stop-opacity="0.72"/>'
-        '<stop offset="50%" stop-color="#fffdf1" stop-opacity="0.95"/>'
-        '<stop offset="70%" stop-color="#f3b93f" stop-opacity="0.72"/>'
-        '<stop offset="100%" stop-color="#c86400" stop-opacity="0.05"/>'
+        '<stop offset="0%" stop-color="#c86400" stop-opacity="0.06"/>'
+        '<stop offset="30%" stop-color="#f3b93f" stop-opacity="0.76"/>'
+        '<stop offset="50%" stop-color="#fffdf1" stop-opacity="0.96"/>'
+        '<stop offset="70%" stop-color="#f3b93f" stop-opacity="0.76"/>'
+        '<stop offset="100%" stop-color="#c86400" stop-opacity="0.06"/>'
         '</linearGradient>',
-        f'<clipPath id="sunClip"><circle cx="{cx:.0f}" cy="{cy:.0f}" r="31"/></clipPath>',
+        f'<clipPath id="sunClip"><circle cx="{cx:.0f}" cy="{cy:.0f}" r="36"/></clipPath>',
         f'<clipPath id="orbitCardClip"><rect width="{w}" height="{h}" rx="18"/></clipPath>',
         '<linearGradient id="cometTailGold" x1="0" y1="0" x2="1" y2="0">'
         '<stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>'
-        '<stop offset="68%" stop-color="#f3b93f" stop-opacity="0.55"/>'
-        '<stop offset="100%" stop-color="#fffdf1" stop-opacity="0.94"/>'
+        '<stop offset="68%" stop-color="#f3b93f" stop-opacity="0.58"/>'
+        '<stop offset="100%" stop-color="#fffdf1" stop-opacity="0.95"/>'
         '</linearGradient>',
         '<linearGradient id="cometTailCyan" x1="0" y1="0" x2="1" y2="0">'
         '<stop offset="0%" stop-color="#6366f1" stop-opacity="0"/>'
-        '<stop offset="68%" stop-color="#38bdf8" stop-opacity="0.58"/>'
-        '<stop offset="100%" stop-color="#fffdf1" stop-opacity="0.94"/>'
+        '<stop offset="68%" stop-color="#38bdf8" stop-opacity="0.60"/>'
+        '<stop offset="100%" stop-color="#fffdf1" stop-opacity="0.95"/>'
         '</linearGradient>',
         "".join(planet_defs),
         '</defs>',
@@ -379,19 +380,19 @@ def render_orbits(telemetry: dict, contrib: dict, static: bool) -> str:
     # Subtle distant pulsar beacon tucked cleanly in calm upper-left corner
     parts.append(
         '<g opacity="0.45">'
-        '<circle cx="72" cy="78" r="13" fill="none" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="0.7" stroke-dasharray="2 4"/>'
-        '<path d="M72,70.5 L73.1,76.9 L79.5,78 L73.1,79.1 L72,85.5 L70.9,79.1 L64.5,78 L70.9,76.9 Z" fill="#bae6fd"/>'
+        '<circle cx="72" cy="82" r="14" fill="none" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="0.7" stroke-dasharray="2 4"/>'
+        '<path d="M72,74 L73.2,80.8 L80,82 L73.2,83.2 L72,90 L70.8,83.2 L64,82 L70.8,80.8 Z" fill="#bae6fd"/>'
         '</g>'
     )
 
-    # Concentric elliptical orbit rings with guaranteed zero-collision spacing
+    # Concentric elliptical orbit rings with generous spacing
     for idx, (rx, ry) in enumerate(ORBIT_RADII):
         x_start = cx - rx
         col_o = "#38bdf8" if idx % 2 == 0 else "#f3b93f"
-        op_o = 0.17 - idx * 0.015
+        op_o = 0.18 - idx * 0.015
         parts.append(
             f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="{rx}" ry="{ry}" fill="none" '
-            f'stroke="{col_o}" stroke-opacity="{op_o:.3f}" stroke-width="1" stroke-dasharray="2 6"/>'
+            f'stroke="{col_o}" stroke-opacity="{op_o:.3f}" stroke-width="1" stroke-dasharray="2.5 6"/>'
         )
         parts.append(
             f'<path id="orbit{idx}" d="M{x_start:.1f},{cy:.1f} '
@@ -400,37 +401,37 @@ def render_orbits(telemetry: dict, contrib: dict, static: bool) -> str:
 
     parts.append(kuiper_belt_svg(cx, cy, static))
 
-    # 3 shooting comets strictly inside outer corner margins (fade cleanly before card edge)
+    # 3 shooting comets strictly inside outer corner voids outside Orbit 5
     parts.append('<g clip-path="url(#orbitCardClip)">')
     comet_tracks = [
-        ("M585,54 L835,168", 13.5, -2.0, "cometTailGold", GOLD, 24.5),
-        ("M35,342 L265,456", 15.5, -7.5, "cometTailCyan", CYAN, 26.5),
-        ("M585,460 L825,344", 17.5, -12.0, "cometTailGold", "#a5b4fc", -25.8),
+        ("M605,52 L842,158", 13.5, -2.0, "cometTailGold", GOLD, 24.1),
+        ("M32,424 L220,512", 15.5, -7.5, "cometTailCyan", CYAN, 25.1),
+        ("M655,512 L842,424", 17.5, -12.0, "cometTailGold", "#a5b4fc", -25.2),
     ]
     for idx, (cpath, cdur, cbegin, tail_id, head_col, rot) in enumerate(comet_tracks):
         cname = comets[idx]["repo"] if idx < len(comets) else ""
         if static:
-            sx, sy, srot = [(724, 118, 24.5), (146, 398, 26.5), (710, 400, -25.8)][idx]
+            sx, sy, srot = [(746, 114, 24.1), (138, 472, 25.1), (756, 466, -25.2)][idx]
             parts.append(
                 f'<g transform="translate({sx},{sy}) rotate({srot})">'
-                f'<polygon points="-64,-0.3 0,-2.0 0,2.0 -64,0.3" fill="url(#{tail_id})"/>'
-                f'<circle cx="0" cy="0" r="2.6" fill="#fffdf1"/>'
+                f'<polygon points="-68,-0.3 0,-2.1 0,2.1 -68,0.3" fill="url(#{tail_id})"/>'
+                f'<circle cx="0" cy="0" r="2.8" fill="#fffdf1"/>'
                 f'</g>'
             )
             if cname:
                 anchor = "end" if sx > 650 else "start"
                 tx = sx - 8 if anchor == "end" else sx + 8
-                parts.append(f'<text x="{tx}" y="{sy - 6}" fill="{MUTED}" font-family="{MONO}" font-size="9" text-anchor="{anchor}">{escape(cname)}</text>')
+                parts.append(f'<text x="{tx}" y="{sy + 14}" fill="{MUTED}" font-family="{MONO}" font-size="9.2" text-anchor="{anchor}">{escape(cname)}</text>')
         else:
             l_anchor = "start" if idx == 1 else "end"
-            l_dx = "9" if idx == 1 else "-9"
+            l_dx = "10" if idx == 1 else "-10"
             parts.append(
                 f'<g class="comet" style="animation-duration:{cdur}s;animation-delay:{cbegin}s">'
                 f'<g transform="rotate({rot})">'
-                f'<polygon points="-64,-0.3 0,-2.0 0,2.0 -64,0.3" fill="url(#{tail_id})"/>'
-                f'<circle cx="0" cy="0" r="2.6" fill="#fffdf1"/>'
+                f'<polygon points="-68,-0.3 0,-2.1 0,2.1 -68,0.3" fill="url(#{tail_id})"/>'
+                f'<circle cx="0" cy="0" r="2.8" fill="#fffdf1"/>'
                 f'</g>'
-                f'<text x="{l_dx}" y="-7" fill="{SILVER}" opacity="0.80" font-family="{MONO}" font-size="8.8" text-anchor="{l_anchor}">{escape(cname)}</text>'
+                f'<text x="{l_dx}" y="-7" fill="{SILVER}" opacity="0.82" font-family="{MONO}" font-size="9" text-anchor="{l_anchor}">{escape(cname)}</text>'
                 f'<animateMotion dur="{cdur}s" begin="{cbegin}s" repeatCount="indefinite" path="{cpath}"/>'
                 f'</g>'
             )
@@ -439,35 +440,34 @@ def render_orbits(telemetry: dict, contrib: dict, static: bool) -> str:
     # Center Gargantua Sun + Portrait + Relativistic Lensing Accretion Disk
     if not static:
         parts.append(
-            f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="64" fill="url(#gargantuaCorona)">'
-            f'<animate attributeName="r" values="60;70;60" dur="5.2s" repeatCount="indefinite"/>'
+            f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="74" fill="url(#gargantuaCorona)">'
+            f'<animate attributeName="r" values="68;80;68" dur="5.2s" repeatCount="indefinite"/>'
             f'</circle>'
         )
         parts.append(
-            f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="39" fill="none" stroke="{GOLD}" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2.5 5">'
+            f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="45" fill="none" stroke="{GOLD}" stroke-opacity="0.34" stroke-width="1.1" stroke-dasharray="2.5 5">'
             f'<animateTransform attributeName="transform" type="rotate" from="0 {cx:.0f} {cy:.0f}" to="360 {cx:.0f} {cy:.0f}" dur="48s" repeatCount="indefinite"/>'
             f'</circle>'
         )
     else:
-        parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="64" fill="url(#gargantuaCorona)"/>')
-        parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="39" fill="none" stroke="{GOLD}" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2.5 5"/>')
+        parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="74" fill="url(#gargantuaCorona)"/>')
+        parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="45" fill="none" stroke="{GOLD}" stroke-opacity="0.34" stroke-width="1.1" stroke-dasharray="2.5 5"/>')
 
-    # Relativistic lensed upper warp + horizontal Doppler accretion plane
     parts.append(
-        f'<path d="M{cx - 42:.0f},{cy:.0f} a42,35 0 0,1 84,0" fill="none" stroke="{GOLD}" stroke-opacity="0.22" stroke-width="1.2"/>'
+        f'<path d="M{cx - 48:.0f},{cy:.0f} a48,40 0 0,1 96,0" fill="none" stroke="{GOLD}" stroke-opacity="0.24" stroke-width="1.3"/>'
     )
     parts.append(
-        f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="59" ry="11.5" transform="rotate(-10 {cx:.0f} {cy:.0f})" '
-        f'fill="none" stroke="url(#accretionArc)" stroke-width="1.9" opacity="0.88"/>'
+        f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="68" ry="13.5" transform="rotate(-10 {cx:.0f} {cy:.0f})" '
+        f'fill="none" stroke="url(#accretionArc)" stroke-width="2.1" opacity="0.88"/>'
     )
     parts.append(
-        f'<image href="data:image/jpeg;base64,{avatar_b64}" x="{cx - 31:.0f}" y="{cy - 31:.0f}" width="62" height="62" '
+        f'<image href="data:image/jpeg;base64,{avatar_b64}" x="{cx - 36:.0f}" y="{cy - 36:.0f}" width="72" height="72" '
         f'clip-path="url(#sunClip)" preserveAspectRatio="xMidYMid slice"/>'
     )
-    parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="31.5" fill="none" stroke="{GOLD}" stroke-width="1.9"/>')
-    parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="33" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="0.8"/>')
+    parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="36.5" fill="none" stroke="{GOLD}" stroke-width="2"/>')
+    parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="38" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="0.8"/>')
 
-    # Orbiting Project Planets with Phase-Staggered Timing & Clean Readable Labels
+    # Orbiting Project Planets with Crisp Vector Emblems, Moons & Readable Display Labels
     parts.append('<g class="planets-layer">')
     static_fracs = [0.62, 0.14, 0.86, 0.36, 0.74, 0.04]
     for idx, p in enumerate(planets):
@@ -480,43 +480,43 @@ def render_orbits(telemetry: dict, contrib: dict, static: bool) -> str:
         moon_tags = " \u00b7 ".join(LANG_META.get(m, {"short": m[:2].upper()})["short"] for m in moons)
 
         planet_body = []
-        planet_body.append(f'<circle r="{pr + 4:.1f}" fill="{pt["glow"]}" opacity="0.12"/>')
+        planet_body.append(f'<circle r="{pr + 5:.1f}" fill="{pt["glow"]}" opacity="0.14"/>')
         if p.get("ring"):
             planet_body.append(
-                f'<ellipse rx="{pr + 8.5:.1f}" ry="{pr * 0.32:.1f}" transform="rotate(-15)" '
-                f'fill="none" stroke="{pt["c1"]}" stroke-opacity="0.48" stroke-width="1.15"/>'
+                f'<ellipse rx="{pr + 9.5:.1f}" ry="{pr * 0.33:.1f}" transform="rotate(-15)" '
+                f'fill="none" stroke="{pt["c1"]}" stroke-opacity="0.52" stroke-width="1.2"/>'
             )
         planet_body.append(f'<circle r="{pr:.1f}" fill="url(#pgrad_{pid})"/>')
-        planet_body.append(f'<circle r="{pr:.1f}" fill="none" stroke="#ffffff" stroke-opacity="0.20" stroke-width="0.75"/>')
+        planet_body.append(f'<circle r="{pr:.1f}" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="0.8"/>')
         planet_body.append(project_emblem(pt["icon"], 0.0, 0.0, pr))
 
         for m_i, m_lang in enumerate(moons):
             m_meta = LANG_META.get(m_lang, {"color": "#e2e8f0"})
-            m_dist = pr + 7.5 + m_i * 5.2
+            m_dist = pr + 8.0 + m_i * 5.6
             m_dur = 4.2 + m_i * 2.5
             m_angle = m_i * 120
             if static:
                 rad_m = math.radians(m_angle)
                 mx = m_dist * math.cos(rad_m)
                 my = m_dist * math.sin(rad_m)
-                planet_body.append(f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="2.8" fill="{m_meta["color"]}" stroke="#070a12" stroke-width="0.7"/>')
+                planet_body.append(f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="3.0" fill="{m_meta["color"]}" stroke="#070a12" stroke-width="0.7"/>')
             else:
                 planet_body.append(
                     f'<g>'
                     f'<animateTransform attributeName="transform" type="rotate" from="{m_angle}" to="{m_angle + 360}" dur="{m_dur:.1f}s" repeatCount="indefinite"/>'
-                    f'<circle cx="{m_dist:.1f}" cy="0" r="2.8" fill="{m_meta["color"]}" stroke="#070a12" stroke-width="0.7"/>'
+                    f'<circle cx="{m_dist:.1f}" cy="0" r="3.0" fill="{m_meta["color"]}" stroke="#070a12" stroke-width="0.7"/>'
                     f'</g>'
                 )
 
-        lbl_w = max(56.0, len(p["label"]) * 6.4 + 12.0)
-        lbl_y = pr + 6.0
-        planet_body.append(f'<rect x="{-lbl_w/2:.1f}" y="{lbl_y:.1f}" width="{lbl_w:.1f}" height="21" rx="5" fill="#070a12" fill-opacity="0.74"/>')
+        lbl_w = max(60.0, len(p["label"]) * 6.8 + 14.0)
+        lbl_y = pr + 7.0
+        planet_body.append(f'<rect x="{-lbl_w/2:.1f}" y="{lbl_y:.1f}" width="{lbl_w:.1f}" height="23" rx="5.5" fill="#070a12" fill-opacity="0.76"/>')
         planet_body.append(
-            f'<text y="{lbl_y + 11:.1f}" fill="{INK}" font-family="{SANS}" font-size="10.8" font-weight="600" '
-            f'text-anchor="middle">{escape(p["label"])}</text>'
+            f'<text y="{lbl_y + 12:.1f}" fill="{INK}" font-family="{DISPLAY}" font-size="11.5" font-weight="600" '
+            f'letter-spacing="-0.15" text-anchor="middle">{escape(p["label"])}</text>'
         )
         planet_body.append(
-            f'<text y="{lbl_y + 19.8:.1f}" fill="{MUTED}" font-family="{MONO}" font-size="8.2" '
+            f'<text y="{lbl_y + 21:.1f}" fill="{MUTED}" font-family="{MONO}" font-size="8.6" '
             f'text-anchor="middle">{escape(moon_tags)}</text>'
         )
 
@@ -608,7 +608,7 @@ def render_about_neofetch(telemetry: dict, contrib: dict, static: bool) -> str:
     y += 54
     parts.append(
         f'<g class="ln" style="animation-delay:0.12s">'
-        f'<text x="{pad_x}" y="{y}" fill="{INK}" font-family="{SANS}" font-size="42" font-weight="600">{escape(telemetry["name"])}</text>'
+        f'<text x="{pad_x}" y="{y}" fill="{INK}" font-family="{DISPLAY}" font-size="44" font-weight="600" letter-spacing="-0.6">{escape(telemetry["name"])}</text>'
         f'</g>'
     )
     y += 40
@@ -899,7 +899,7 @@ def render_moon_card(moon: dict, static: bool) -> str:
         f'<ellipse cx="392" cy="32" rx="24" ry="7.2" transform="rotate(-14 392 32)" fill="none" stroke="{pt["c1"]}" stroke-opacity="0.44" stroke-width="1.1"/>',
         f'<circle cx="392" cy="32" r="13" fill="url(#mp{idx})"/>',
         project_emblem(pt["icon"], 392.0, 32.0, 13.0),
-        f'<text x="24" y="60" fill="{INK}" font-family="{SANS}" font-size="18" font-weight="600">{escape(repo)}</text>',
+        f'<text x="24" y="60" fill="{INK}" font-family="{DISPLAY}" font-size="18.5" font-weight="600" letter-spacing="-0.25">{escape(repo)}</text>',
         desc_svg,
         hud_schematic(moon["kind"], 254, 62, 158, 112, static=static),
         star_icon,
@@ -996,8 +996,8 @@ def build_contrib_grid(days: list[dict]) -> list[list[tuple[str, int, int] | Non
 
 
 def render_orbit_log(contrib: dict, static: bool) -> str:
-    """53-week GitHub contribution calendar in Indigo-Cyan-Gold obsidian glass."""
-    w, h = 880, 272
+    """Centered 53-week contribution calendar with horizontal Obsidian KPI strip."""
+    w, h = 880, 286
     days = contrib["days"]
     palette = ["#0e1525", "#1e3a8a", "#0284c7", "#38bdf8", "#f3b93f"]
     grid = build_contrib_grid(days)
@@ -1016,13 +1016,14 @@ def render_orbit_log(contrib: dict, static: bool) -> str:
                     month_labels.append((ci, dt.strftime("%b")))
             break
 
-    pad_x = 24
-    left_lbl_w = 28
-    grid_x = pad_x + left_lbl_w
-    grid_y = 84
-    cell = 9.0
-    gap = 2.2
+    lbl_x = 32
+    grid_x = 66
+    grid_y = 136
+    cell = 11.8
+    gap = 3.0
     step = cell + gap
+    grid_w = len(grid) * step - gap
+    grid_right = grid_x + grid_w
 
     css = """
     @keyframes cellDrop { 0% { opacity: 0; transform: translateY(-4px); } 100% { opacity: 1; transform: translateY(0); } }
@@ -1036,20 +1037,39 @@ def render_orbit_log(contrib: dict, static: bool) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Orbit Log 53 Weeks Contribution Graph">',
         f'<style>{css}</style>',
         card_shell(w, h, 18, "logbg", 40, 1024, static=static),
-        f'<text x="{pad_x}" y="36" fill="{GOLD}" font-family="{MONO}" font-size="12" font-weight="600" letter-spacing="0.4">'
+        f'<text x="{lbl_x}" y="34" fill="{GOLD}" font-family="{MONO}" font-size="12" font-weight="600" letter-spacing="0.3">'
         f'Orbit log &#183; {len(grid)} weeks</text>',
-        f'<text x="{grid_x + len(grid)*step - gap:.0f}" y="36" fill="{MUTED}" font-family="{MONO}" font-size="10.5" text-anchor="end">'
+        f'<text x="{grid_right:.0f}" y="34" fill="{MUTED}" font-family="{MONO}" font-size="10.5" text-anchor="end">'
         f'{escape(contrib["range"]["start"])} &#8594; {escape(contrib["range"]["end"])}</text>',
     ]
 
+    # Symmetric 4-column horizontal KPI bar centered across full card width
+    stats = [
+        ("Days in orbit", f'{contrib["current_streak"]["length"]} days', GOLD if contrib["current_streak"]["length"] > 0 else INK),
+        ("Longest orbit", f'{contrib["longest_streak"]["length"]} days', INK),
+        ("Revolutions (1y)", f'{contrib["total_contributions"]:,}', CYAN),
+        ("Peak day", f'{contrib["best_day"]["count"]} ({contrib["best_day"]["date"][5:]})', GOLD),
+    ]
+    span_w = grid_right - lbl_x
+    col_w = span_w / 4.0
+    for s_idx, (s_lbl, s_val, s_col) in enumerate(stats):
+        kx = lbl_x + s_idx * col_w + col_w / 2.0
+        parts.append(f'<text x="{kx:.1f}" y="66" fill="{MUTED}" font-family="{MONO}" font-size="10.5" text-anchor="middle">{s_lbl}</text>')
+        parts.append(f'<text x="{kx:.1f}" y="89" fill="{s_col}" font-family="{DISPLAY}" font-size="20" font-weight="600" letter-spacing="-0.3" text-anchor="middle">{escape(s_val)}</text>')
+        if s_idx > 0:
+            dx = lbl_x + s_idx * col_w
+            parts.append(f'<line x1="{dx:.1f}" y1="54" x2="{dx:.1f}" y2="95" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>')
+
+    parts.append(f'<line x1="{lbl_x}" y1="108" x2="{grid_right:.0f}" y2="108" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>')
+
     for ci, mlabel in month_labels:
         mx = grid_x + ci * step
-        if mx < grid_x + len(grid) * step - 18:
-            parts.append(f'<text x="{mx:.1f}" y="{grid_y - 10}" fill="{MUTED}" font-family="{MONO}" font-size="9.5">{mlabel}</text>')
+        if mx < grid_right - 18:
+            parts.append(f'<text x="{mx:.1f}" y="{grid_y - 9}" fill="{MUTED}" font-family="{MONO}" font-size="9.5">{mlabel}</text>')
 
     for ri, dname in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
         dy = grid_y + ri * step + cell * 0.8
-        parts.append(f'<text x="{pad_x}" y="{dy:.1f}" fill="{MUTED}" font-family="{MONO}" font-size="9">{dname}</text>')
+        parts.append(f'<text x="{lbl_x}" y="{dy:.1f}" fill="{MUTED}" font-family="{MONO}" font-size="9.5">{dname}</text>')
 
     for ci, column in enumerate(grid):
         gx = grid_x + ci * step
@@ -1058,47 +1078,34 @@ def render_orbit_log(contrib: dict, static: bool) -> str:
                 continue
             date_s, count, lvl = cdata
             gy = grid_y + ri * step
-            delay = ci * 0.012 + ri * 0.018
+            delay = ci * 0.011 + ri * 0.016
             plural = "s" if count != 1 else ""
             stroke = ' stroke="#ffffff" stroke-opacity="0.05" stroke-width="0.6"' if lvl == 0 else ""
             parts.append(
-                f'<rect class="hc" x="{gx:.1f}" y="{gy:.1f}" width="{cell}" height="{cell}" rx="2.2" '
+                f'<rect class="hc" x="{gx:.1f}" y="{gy:.1f}" width="{cell}" height="{cell}" rx="2.6" '
                 f'fill="{palette[lvl]}"{stroke} style="animation-delay:{delay:.3f}s">'
                 f'<title>{date_s}: {count} contribution{plural}</title></rect>'
             )
 
-    leg_y = grid_y + 7 * step + 14
-    leg_right = grid_x + len(grid) * step - gap - 30
-    parts.append(f'<text x="{leg_right - 74:.1f}" y="{leg_y + 8}" fill="{MUTED}" font-family="{MONO}" font-size="9.5" text-anchor="end">Less</text>')
-    lx = leg_right - 66
+    ftr_y = grid_y + 7 * step + 21
+    parts.append(
+        f'<text x="{lbl_x}" y="{ftr_y:.1f}" fill="{MUTED}" font-family="{MONO}" font-size="10">'
+        f'{contrib["active_days"]} active days &#183; {contrib["avg_per_active_day"]} commits/day avg</text>'
+    )
+    parts.append(f'<text x="{grid_right - 98:.1f}" y="{ftr_y:.1f}" fill="{MUTED}" font-family="{MONO}" font-size="9.5" text-anchor="end">Less</text>')
+    lx = grid_right - 88
     for col in palette:
-        parts.append(f'<rect x="{lx:.1f}" y="{leg_y}" width="9" height="9" rx="2" fill="{col}"/>')
-        lx += 11.5
-    parts.append(f'<text x="{lx + 4:.1f}" y="{leg_y + 8}" fill="{MUTED}" font-family="{MONO}" font-size="9.5">More</text>')
-
-    div_x = 674
-    parts.append(f'<line x1="{div_x}" y1="28" x2="{div_x}" y2="{h - 24}" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>')
-
-    stats = [
-        ("Days in orbit", f'{contrib["current_streak"]["length"]} days', GOLD if contrib["current_streak"]["length"] > 0 else INK),
-        ("Longest orbit", f'{contrib["longest_streak"]["length"]} days', INK),
-        ("Revolutions (1y)", f'{contrib["total_contributions"]:,}', INK),
-        ("Peak day", f'{contrib["best_day"]["count"]} ({contrib["best_day"]["date"][5:]})', CYAN),
-    ]
-    sx = div_x + 24
-    sy = 54
-    for label, val, val_col in stats:
-        parts.append(f'<text x="{sx}" y="{sy}" fill="{MUTED}" font-family="{MONO}" font-size="10.5">{label}</text>')
-        parts.append(f'<text x="{sx}" y="{sy + 21}" fill="{val_col}" font-family="{SANS}" font-size="19" font-weight="600">{escape(val)}</text>')
-        sy += 53
+        parts.append(f'<rect x="{lx:.1f}" y="{ftr_y - 8.5:.1f}" width="10" height="10" rx="2.2" fill="{col}"/>')
+        lx += 13
+    parts.append(f'<text x="{grid_right:.1f}" y="{ftr_y:.1f}" fill="{MUTED}" font-family="{MONO}" font-size="9.5" text-anchor="end">More</text>')
 
     parts.append('</svg>')
     return "".join(parts)
 
 
 def render_rhythm(telemetry: dict, contrib: dict, static: bool) -> str:
-    """24-hour IST polar clock and weekday commit distribution."""
-    w, h = 880, 250
+    """24-hour IST polar clock and vibrant Sapphire-Cyan-Gold weekday commit distribution."""
+    w, h = 880, 254
     cadence = telemetry.get("cadence", {})
     hours = cadence.get("ist_hours") or [0] * 24
     weekdays = cadence.get("weekdays") or [{"day": d, "count": 0} for d in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]]
@@ -1119,20 +1126,28 @@ def render_rhythm(telemetry: dict, contrib: dict, static: bool) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="24-Hour Coding Cadence Polar Clock">',
         f'<style>{css}</style>',
         card_shell(w, h, 18, "rhybg", 36, 2048, static=static),
-        f'<text x="24" y="34" fill="{GOLD}" font-family="{MONO}" font-size="12" font-weight="600" letter-spacing="0.4">Solar cadence &#183; 24h IST</text>',
-        f'<text x="{w - 24}" y="34" fill="{MUTED}" font-family="{MONO}" font-size="10.5" text-anchor="end">{sampled} commits sampled (IST)</text>',
+        '<defs>'
+        '<linearGradient id="wbarGold" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f3b93f"/><stop offset="100%" stop-color="#c86400"/>'
+        '</linearGradient>'
+        '<linearGradient id="wbarBlue" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/>'
+        '</linearGradient>'
+        '</defs>',
+        f'<text x="28" y="34" fill="{GOLD}" font-family="{MONO}" font-size="12" font-weight="600" letter-spacing="0.4">Solar cadence &#183; 24h IST</text>',
+        f'<text x="{w - 28}" y="34" fill="{MUTED}" font-family="{MONO}" font-size="10.5" text-anchor="end">{sampled} commits sampled (IST)</text>',
     ]
 
-    pcx, pcy = 136.0, 144.0
+    pcx, pcy = 138.0, 146.0
     r_inner, r_outer = 24.0, 74.0
     max_h = max(hours) or 1
 
     for ring_r in (38, 56, 74):
-        parts.append(f'<circle cx="{pcx}" cy="{pcy}" r="{ring_r}" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="0.8" stroke-dasharray="2 4"/>')
+        parts.append(f'<circle cx="{pcx}" cy="{pcy}" r="{ring_r}" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8" stroke-dasharray="2 4"/>')
 
     if not static:
         parts.append(
-            f'<line x1="{pcx}" y1="{pcy}" x2="{pcx}" y2="{pcy - r_outer}" stroke="{GOLD}" stroke-opacity="0.34" stroke-width="1.2">'
+            f'<line x1="{pcx}" y1="{pcy}" x2="{pcx}" y2="{pcy - r_outer}" stroke="{GOLD}" stroke-opacity="0.40" stroke-width="1.3">'
             f'<animateTransform attributeName="transform" type="rotate" from="0 {pcx} {pcy}" to="360 {pcx} {pcy}" dur="24s" repeatCount="indefinite"/>'
             f'</line>'
         )
@@ -1147,20 +1162,28 @@ def render_rhythm(telemetry: dict, contrib: dict, static: bool) -> str:
         x1 = pcx + r_tip * math.cos(ang)
         y1 = pcy + r_tip * math.sin(ang)
         is_night = hr >= 21 or hr <= 2
-        col = GOLD if hr == peak_hr else (CYAN if is_night else "#475569")
-        op = 0.34 + 0.66 * frac
+        if hr == peak_hr:
+            col = GOLD
+        elif is_night:
+            col = CYAN
+        elif cnt > 0:
+            col = "#818cf8"
+        else:
+            col = "#334155"
+        op = 0.42 + 0.58 * frac if cnt > 0 else 0.25
         parts.append(
             f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" '
-            f'stroke="{col}" stroke-width="{3.4 if cnt > 0 else 1.4}" stroke-linecap="round" opacity="{op:.2f}"/>'
+            f'stroke="{col}" stroke-width="{3.8 if cnt > 0 else 1.5}" stroke-linecap="round" opacity="{op:.2f}"/>'
         )
 
     for hr, lbl, dx, dy in [(0, "00h", 0, -83), (6, "06h", 86, 4), (12, "12h", 0, 91), (18, "18h", -88, 4)]:
         parts.append(f'<text x="{pcx + dx}" y="{pcy + dy}" fill="{MUTED}" font-family="{MONO}" font-size="9" text-anchor="middle">{lbl}</text>')
-    parts.append(f'<circle cx="{pcx}" cy="{pcy}" r="18" fill="#070a12" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>')
+    parts.append(f'<circle cx="{pcx}" cy="{pcy}" r="20" fill="{GOLD}" opacity="0.10"/>')
+    parts.append(f'<circle cx="{pcx}" cy="{pcy}" r="18" fill="#070a12" stroke="{GOLD}" stroke-opacity="0.32" stroke-width="1"/>')
     parts.append(f'<text x="{pcx}" y="{pcy + 3.5}" fill="{GOLD}" font-family="{MONO}" font-size="9.5" font-weight="600" text-anchor="middle">{peak_hr:02d}:00</text>')
 
-    wx0 = 285
-    wy_base = 194
+    wx0 = 286
+    wy_base = 196
     w_max_h = 98.0
     max_w = max((d["count"] for d in weekdays), default=1) or 1
     parts.append(f'<text x="{wx0}" y="68" fill="{SILVER}" font-family="{MONO}" font-size="11">Weekday velocity</text>')
@@ -1170,11 +1193,11 @@ def render_rhythm(telemetry: dict, contrib: dict, static: bool) -> str:
         bh = max(6.0, (cnt / max_w) * w_max_h)
         by = wy_base - bh
         is_top = wd["day"] == top_day
-        bcol = GOLD if is_top else "#334155"
+        bfill = "url(#wbarGold)" if is_top else "url(#wbarBlue)"
         delay = 0.05 * idx
-        parts.append(f'<rect x="{bx}" y="{wy_base - w_max_h}" width="26" height="{w_max_h}" rx="5" fill="#060911"/>')
-        parts.append(f'<rect class="wbar" x="{bx}" y="{by:.1f}" width="26" height="{bh:.1f}" rx="5" fill="{bcol}" style="animation-delay:{delay:.2f}s"/>')
-        parts.append(f'<text x="{bx + 13}" y="{by - 6:.1f}" fill="{SILVER if is_top else MUTED}" font-family="{MONO}" font-size="9" text-anchor="middle">{cnt}</text>')
+        parts.append(f'<rect x="{bx}" y="{wy_base - w_max_h}" width="26" height="{w_max_h}" rx="5" fill="#060911" stroke="#ffffff" stroke-opacity="0.04" stroke-width="0.6"/>')
+        parts.append(f'<rect class="wbar" x="{bx}" y="{by:.1f}" width="26" height="{bh:.1f}" rx="5" fill="{bfill}" style="animation-delay:{delay:.2f}s"/>')
+        parts.append(f'<text x="{bx + 13}" y="{by - 6:.1f}" fill="{GOLD if is_top else SILVER}" font-family="{MONO}" font-size="9" text-anchor="middle">{cnt}</text>')
         parts.append(f'<text x="{bx + 13}" y="{wy_base + 16}" fill="{GOLD if is_top else MUTED}" font-family="{MONO}" font-size="10" text-anchor="middle">{wd["day"]}</text>')
 
     div_x = 636
@@ -1186,10 +1209,10 @@ def render_rhythm(telemetry: dict, contrib: dict, static: bool) -> str:
         ("Pace per active day", f'{contrib["avg_per_active_day"]} commits/day', INK),
     ]
     mx = div_x + 24
-    my = 74
+    my = 76
     for label, val, col in metrics:
         parts.append(f'<text x="{mx}" y="{my}" fill="{MUTED}" font-family="{MONO}" font-size="10.5">{label}</text>')
-        parts.append(f'<text x="{mx}" y="{my + 20}" fill="{col}" font-family="{SANS}" font-size="17" font-weight="600">{escape(val)}</text>')
+        parts.append(f'<text x="{mx}" y="{my + 20}" fill="{col}" font-family="{DISPLAY}" font-size="17.5" font-weight="600" letter-spacing="-0.2">{escape(val)}</text>')
         my += 56
 
     parts.append('</svg>')

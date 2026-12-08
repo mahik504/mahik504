@@ -19,7 +19,7 @@ I learn systems by building my own version from scratch. Whenever a tool feels c
 
 <div align="center">
 
-<p align="center"><img src="./assets/solar-orbits.svg" width="88%" alt="Mahaveer Singh Gehlot Solar System: projects orbiting as planets with their languages as moons" /></p>
+<p align="center"><img src="./assets/solar-orbits.svg" width="100%" alt="Mahaveer Singh Gehlot Solar System: projects orbiting as planets with their languages as moons" /></p>
 
 </div>
 
