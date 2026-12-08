@@ -1,31 +1,51 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="light.svg" />
-    <img alt="Mahaveer Singh Gehlot — CS student, India" src="dark.svg" width="100%" />
-  </picture>
+
+<img src="./assets/solar-orbits.svg" width="100%" alt="Mahaveer Singh Gehlot Solar System: languages as planets, repositories as moons, and recent pushes as comets" />
+
+<sub>I am the sun; my languages are the planets and my projects their moons.</sub>
+
+<br><br>
+
+<h3><code>mahik504@cosmos ~ $ whoami</code></h3>
+
+<p align="center"><img src="./assets/portrait-ascii.svg" width="42%" alt="Animated monochrome ASCII portrait of Mahaveer Singh Gehlot" /><img src="./assets/solar-about.svg" width="57.9%" alt="THE SUN: Mahaveer Singh Gehlot neofetch card" /></p>
+
+<br>
+
+<h3><code>mahik504@cosmos ~ $ ls ./moons</code></h3>
+
+<p align="center"><a href="https://github.com/mahik504/AstroVerse"><img src="./assets/moon-01.svg" width="49.9%" alt="Moon 01: AstroVerse" /></a><a href="https://github.com/mahik504/limitless-claude"><img src="./assets/moon-02.svg" width="49.9%" alt="Moon 02: limitless-claude" /></a></p>
+
+<p align="center"><a href="https://github.com/mahik504/orchestra-workflow"><img src="./assets/moon-03.svg" width="49.9%" alt="Moon 03: orchestra-workflow" /></a><a href="https://github.com/mahik504/XplainAI"><img src="./assets/moon-04.svg" width="49.9%" alt="Moon 04: XplainAI" /></a></p>
+
+<br>
+
+<p align="center"><img src="./assets/solar-planets.svg" width="100%" alt="PLANETS: language distribution across repositories" /></p>
+
+<br>
+
+<h3><code>mahik504@cosmos ~ $ ./orbit-log.sh</code></h3>
+
+<p align="center"><img src="./assets/solar-log.svg" width="100%" alt="ORBIT LOG: 53-week cosmic contribution heatmap and streak telemetry" /></p>
+
 </div>
 
-CS undergrad in India. I build machine-learning pipelines I can defend line by line, and the interfaces that make them usable. Most college projects die as a screenshot in a report; I keep mine running in a repo you can clone.
+### About
 
-### Featured
+I study computer science at MIT World Peace University in Pune. I mostly build two kinds of software: machine learning systems whose decisions you can inspect, and developer tooling around coding agents. Most college projects die as screenshots in a report, so I keep mine running in repositories anyone can clone.
 
-| Project | What it is | Links |
-| --- | --- | --- |
-| **AstroVerse** | Exoplanet transit detection in noisy TESS light curves. Explainable Mixture-of-Experts (EvoMoE), FastAPI inference, AstroLens dashboard. Benchmarks ship only after the dataset gate passes. | [Repo](https://github.com/mahik504/AstroVerse) |
-| **XplainAI** | Explainable research workspace from IIIT Pune hackathon finals. Claims, evidence chunks, and a 2D/3D graph you can inspect — not a chat transcript. | [Repo](https://github.com/mahik504/XplainAI) |
-| **orchestra-workflow** | Orchestra 3.1.0: a control plane for agentic development (Cursor + Antigravity). Markdown contract plus an optional Go engine. A method, not a product. | [Repo](https://github.com/mahik504/orchestra-workflow) |
+### Other work in orbit
 
-Also shipped: [AirLens](https://github.com/mahik504/AirLens) (college AQI dashboard for Indian cities) and [Evocentric](https://github.com/aryan-dani/Evocentric) with [Aryan Dani](https://github.com/aryan-dani) (EV-charging ops that outgrew a DBMS mini-project).
+Beyond the four repositories above, I built [Code&Paint](https://github.com/mahik504/Code-and-Paint) and [Code&Colors](https://github.com/mahik504/Code-Colors) for algorithmic painting and WebGL shaders, [LYRA](https://github.com/mahik504/lyra) as a local operator surface over an R3F orb, [AirLens](https://github.com/mahik504/AirLens) for Indian city air-quality tracking, [ttb-agro](https://github.com/mahik504/ttb-agro) for agricultural sourcing, and [Evocentric](https://github.com/aryan-dani/Evocentric) with [Aryan Dani](https://github.com/aryan-dani).
 
-### Stack
+If you want to collaborate or talk through a repository, open an issue on any project here.
 
-Python · TypeScript · React / Next.js · FastAPI · PyTorch · SQL · Git
+<br>
 
-### The honest part
+<div align="center">
 
-I am stronger at the pipeline than the pixels. Front-end polish and CI are the muscles I am building, one shipped surface at a time.
+<a href="https://github.com/mahik504">GitHub</a> &nbsp;&#183;&nbsp; <a href="https://github.com/mahik504?tab=repositories">Repositories</a>
 
-### Elsewhere
+<sub>Solar System profile built with self-hosted animated SVGs, refreshed daily from public GitHub data via GitHub Actions.</sub>
 
-IIIT Pune hackathon finalist. Reach me through an issue on any repo, or the email on this profile.
+</div>

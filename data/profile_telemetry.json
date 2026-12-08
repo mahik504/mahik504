@@ -1,0 +1,111 @@
+{
+  "username": "mahik504",
+  "name": "Mahaveer Singh Gehlot",
+  "followers": 4,
+  "following": 5,
+  "public_repos": 12,
+  "total_stars": 11,
+  "generated_at": "2026-12-08T15:55:24Z",
+  "languages": [
+    {
+      "name": "JavaScript",
+      "bytes": 5429117,
+      "percent": 40.7,
+      "percent_int": 41,
+      "repo_count": 2
+    },
+    {
+      "name": "HTML",
+      "bytes": 2589282,
+      "percent": 19.4,
+      "percent_int": 19,
+      "repo_count": 2
+    },
+    {
+      "name": "TypeScript",
+      "bytes": 1462871,
+      "percent": 11.0,
+      "percent_int": 11,
+      "repo_count": 2
+    },
+    {
+      "name": "Python",
+      "bytes": 1373315,
+      "percent": 10.3,
+      "percent_int": 10,
+      "repo_count": 2
+    },
+    {
+      "name": "Go",
+      "bytes": 1264179,
+      "percent": 9.5,
+      "percent_int": 10,
+      "repo_count": 1
+    },
+    {
+      "name": "Jupyter Notebook",
+      "bytes": 1102167,
+      "percent": 8.3,
+      "percent_int": 8,
+      "repo_count": 1
+    }
+  ],
+  "moons": [
+    {
+      "index": 1,
+      "name": "AstroVerse",
+      "url": "https://github.com/mahik504/AstroVerse",
+      "description": "Explainable MoE (EvoMoE) for TESS exoplanet transit vetting with FastAPI and AstroLens.",
+      "stars": 2,
+      "forks": 0,
+      "language": "Jupyter Notebook",
+      "kind": "transit",
+      "pushed_at": "2026-10-16"
+    },
+    {
+      "index": 2,
+      "name": "limitless-claude",
+      "url": "https://github.com/mahik504/limitless-claude",
+      "description": "Multi-provider agent runtime v8.5.0. Sub-2s routing across 16 providers; 97/97 tests pass.",
+      "stars": 4,
+      "forks": 1,
+      "language": "JavaScript",
+      "kind": "router",
+      "pushed_at": "2026-11-13"
+    },
+    {
+      "index": 3,
+      "name": "orchestra-workflow",
+      "url": "https://github.com/mahik504/orchestra-workflow",
+      "description": "Control plane v5.5.0 for Cursor, Claude Code, Antigravity, and Codex with hash-synced skills.",
+      "stars": 1,
+      "forks": 0,
+      "language": "JavaScript",
+      "kind": "control",
+      "pushed_at": "2026-11-13"
+    },
+    {
+      "index": 4,
+      "name": "XplainAI",
+      "url": "https://github.com/mahik504/XplainAI",
+      "description": "Explainable research workspace from IIIT Pune finals. Claims, evidence chunks, 2D/3D graph.",
+      "stars": 1,
+      "forks": 0,
+      "language": "Python",
+      "kind": "graph",
+      "pushed_at": "2026-10-25"
+    }
+  ],
+  "comets": [
+    {
+      "repo": "limitless-claude",
+      "language": "JavaScript",
+      "pushed_at": "2026-11-13"
+    },
+    {
+      "repo": "orchestra-workflow",
+      "language": "JavaScript",
+      "pushed_at": "2026-11-13"
+    }
+  ]
+}

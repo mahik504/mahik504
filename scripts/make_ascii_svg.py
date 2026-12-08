@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Convert source-prepped.png into a self-typing Solar System monochrome ASCII SVG.
+
+Matches the cosmic terminal look:
+  - Deep starry space frame (#060913 -> #0b1120) with macOS chrome & amber cursor
+  - Single silver-starlight ink (#dbe4f3) so glyph density reads cleanly
+  - One-shot SMIL row-by-row left-to-right clip reveal (~5.2s) that freezes cleanly
+  - Respects STATIC=1 env var for instant static inspection previews
+
+Usage:
+    python scripts/make_ascii_svg.py [input_png] [output_svg]
+"""
+from __future__ import annotations
+
+import html
+import os
+import random
+import sys
+from PIL import Image, ImageEnhance
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "assets", "source-prepped.png")
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "..", "assets", "portrait-ascii.svg")
+
+# High-res 2x coordinate grid -> rendered at width="42%" with 10px transparent right gutter
+COLS = int(os.environ.get("COLS", "134"))
+CARD_W = 730
+GAP_R = 10
+CANVAS_W = CARD_W + GAP_R  # 740 total viewBox width -> 42.0% of 1760
+CANVAS_H = 808
+TITLEBAR_H = 48
+STATUS_H = 48
+PAD_X = 24
+CHROME_PAD_X = 28
+PAD_TOP = 14
+
+ART_W = CARD_W - PAD_X * 2  # 682
+CELL_W = ART_W / COLS         # ~5.16 px
+CELL_H = CELL_W * 1.82        # ~9.40 px -> crisp monospace aspect
+ROWS = int((CANVAS_H - TITLEBAR_H - STATUS_H - PAD_TOP * 2) // CELL_H)  # ~72 rows
+ART_H = ROWS * CELL_H
+
+# Dark-background ramp: 0 (space) -> " ", brightest highlights -> "@"
+RAMP = " .`:-=+*#%@"
+CONTRAST = 1.14
+BRIGHTNESS = 1.00
+GAMMA = 1.14
+BLACK_FLOOR = 0.09  # anything darker maps to space
+
+BG_TOP = "#0b1120"
+BG_BOT = "#060913"
+FRAME = "#1e293b"
+TITLE_TEXT = "#7d889d"
+INK = "#dce5f4"
+GOLD = "#f5c451"
+
+ROW_DUR = 5.2 / max(1, ROWS)
+STAGGER = ROW_DUR
+
+
+def build_stars(seed: int = 504, count: int = 38) -> str:
+    rng = random.Random(seed)
+    stars = []
+    for _ in range(count):
+        sx = rng.uniform(16, CARD_W - 16)
+        sy = rng.uniform(TITLEBAR_H + 14, CANVAS_H - STATUS_H - 14)
+        sr = rng.uniform(0.7, 1.5)
+        so = rng.uniform(0.18, 0.55)
+        stars.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{sr:.2f}" fill="#cbd5e1" opacity="{so:.2f}"/>')
+    return "".join(stars)
+
+
+def make_ascii_svg(src_path: str, out_path: str) -> None:
+    static = bool(os.environ.get("STATIC"))
+
+    im = Image.open(src_path).convert("L")
+    im = ImageEnhance.Brightness(im).enhance(BRIGHTNESS)
+    im = ImageEnhance.Contrast(im).enhance(CONTRAST)
+
+    # Preserve exact source aspect ratio inside (ART_W x ART_H) centered on pure black
+    src_aspect = im.width / max(1, im.height)
+    fit_h_px = ART_H
+    fit_w_px = fit_h_px * src_aspect
+    if fit_w_px > ART_W:
+        fit_w_px = ART_W
+        fit_h_px = fit_w_px / src_aspect
+    fit_cols = max(1, min(COLS, round(fit_w_px / CELL_W)))
+    fit_rows = max(1, min(ROWS, round(fit_h_px / CELL_H)))
+    resized = im.resize((fit_cols, fit_rows), Image.Resampling.LANCZOS)
+
+    canvas = Image.new("L", (COLS, ROWS), 0)
+    off_x = (COLS - fit_cols) // 2
+    off_y = ROWS - fit_rows  # Anchor coat cleanly near bottom status bar, butterflies near top
+    canvas.paste(resized, (off_x, off_y))
+    px = canvas.load()
+
+    rows_txt: list[str] = []
+    for y in range(ROWS):
+        line = []
+        for x in range(COLS):
+            lum = px[x, y] / 255.0
+            if lum <= BLACK_FLOOR:
+                line.append(" ")
+                continue
+            norm = (lum - BLACK_FLOOR) / (1.0 - BLACK_FLOOR)
+            norm = pow(max(0.0, min(1.0, norm)), GAMMA)
+            idx = int(norm * (len(RAMP) - 1) + 0.5)
+            idx = max(1, min(len(RAMP) - 1, idx))
+            line.append(RAMP[idx])
+        rows_txt.append("".join(line))
+
+    art_top = TITLEBAR_H + (CANVAS_H - TITLEBAR_H - STATUS_H - ART_H) / 2.0
+    font_size = CELL_H * 0.88
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS_W}" height="{CANVAS_H}" '
+        f'viewBox="0 0 {CANVAS_W} {CANVAS_H}" role="img" '
+        f'aria-label="Mahaveer Singh Gehlot ASCII Portrait" '
+        f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">',
+        '<style>'
+        '@media (prefers-reduced-motion: reduce){.anim{display:none!important}}'
+        '</style>',
+        '<defs>',
+        '<linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1">',
+        f'<stop offset="0%" stop-color="{BG_TOP}"/><stop offset="100%" stop-color="{BG_BOT}"/>',
+        '</linearGradient>',
+        '<radialGradient id="pglow" cx="50%" cy="46%" r="55%">',
+        '<stop offset="0%" stop-color="#f5c451" stop-opacity="0.08"/>',
+        '<stop offset="65%" stop-color="#38bdf8" stop-opacity="0.03"/>',
+        '<stop offset="100%" stop-color="#060913" stop-opacity="0"/>',
+        '</radialGradient>',
+        '</defs>',
+        f'<rect width="{CARD_W}" height="{CANVAS_H}" rx="20" fill="url(#pbg)"/>',
+        f'<rect width="{CARD_W}" height="{CANVAS_H}" rx="20" fill="url(#pglow)"/>',
+        build_stars(),
+        f'<rect x="1" y="1" width="{CARD_W-2}" height="{CANVAS_H-2}" rx="20" fill="none" stroke="{FRAME}" stroke-width="2"/>',
+        f'<line x1="0" y1="{TITLEBAR_H}" x2="{CARD_W}" y2="{TITLEBAR_H}" stroke="{FRAME}" stroke-width="1.5"/>',
+    ]
+
+    for i, dotcol in enumerate(["#ff5f56", "#ffbd2e", "#27c93f"]):
+        parts.append(f'<circle cx="{CHROME_PAD_X + i*26}" cy="{TITLEBAR_H/2}" r="7.5" fill="{dotcol}"/>')
+    parts.append(
+        f'<text x="{CARD_W/2}" y="{TITLEBAR_H/2 + 6}" fill="{TITLE_TEXT}" '
+        f'font-size="18" text-anchor="middle">mahik504@cosmos: ~$ ./portrait.sh</text>'
+    )
+
+    for ry, line in enumerate(rows_txt):
+        row_y = art_top + ry * CELL_H
+        text_y = row_y + CELL_H * 0.78
+        delay = ry * STAGGER
+        safe = html.escape(line)
+        text_el = (
+            f'<text xml:space="preserve" x="{PAD_X}" y="{text_y:.1f}" fill="{INK}" '
+            f'font-size="{font_size:.1f}" textLength="{ART_W}" lengthAdjust="spacing">{safe}</text>'
+        )
+
+        if static:
+            parts.append(text_el)
+            continue
+
+        parts.append(
+            f'<clipPath id="r{ry}"><rect x="{PAD_X}" y="{row_y:.1f}" height="{CELL_H + 0.5:.1f}" width="0">'
+            f'<animate attributeName="width" from="0" to="{ART_W}" begin="{delay:.3f}s" '
+            f'dur="{ROW_DUR:.3f}s" fill="freeze"/></rect></clipPath>'
+        )
+        parts.append(f'<g clip-path="url(#r{ry})">{text_el}</g>')
+        parts.append(
+            f'<rect class="anim" y="{row_y + 1:.1f}" width="{max(6.0, CELL_W):.1f}" height="{CELL_H - 1.5:.1f}" '
+            f'fill="{GOLD}" opacity="0">'
+            f'<animate attributeName="x" from="{PAD_X}" to="{PAD_X + ART_W}" begin="{delay:.3f}s" '
+            f'dur="{ROW_DUR:.3f}s" fill="freeze"/>'
+            f'<set attributeName="opacity" to="0.9" begin="{delay:.3f}s"/>'
+            f'<set attributeName="opacity" to="0" begin="{delay + ROW_DUR:.3f}s"/></rect>'
+        )
+
+    status_line_y = CANVAS_H - STATUS_H
+    status_y = status_line_y + 31
+    parts.append(f'<line x1="0" y1="{status_line_y}" x2="{CARD_W}" y2="{status_line_y}" stroke="{FRAME}" stroke-width="1.5"/>')
+    prompt_str = "mahik504@cosmos:~$ whoami "
+    name_str = "Mahaveer Singh Gehlot"
+    parts.append(
+        f'<text x="{CHROME_PAD_X}" y="{status_y}" fill="{TITLE_TEXT}" font-size="19">'
+        f'{prompt_str}<tspan fill="{GOLD}" font-weight="600">{name_str}</tspan></text>'
+    )
+    cursor_x = CHROME_PAD_X + (len(prompt_str) + len(name_str) + 0.5) * 19 * 0.558
+    if static:
+        parts.append(f'<rect x="{cursor_x:.1f}" y="{status_y - 16}" width="11" height="20" rx="2" fill="{GOLD}"/>')
+    else:
+        parts.append(
+            f'<rect x="{cursor_x:.1f}" y="{status_y - 16}" width="11" height="20" rx="2" fill="{GOLD}">'
+            f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.51;1" dur="1.1s" repeatCount="indefinite"/>'
+            f'</rect>'
+        )
+
+    parts.append("</svg>")
+    svg_str = "".join(parts)
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(svg_str)
+    print(f"wrote {out_path} ({len(svg_str)} bytes, {COLS}x{ROWS})")
+
+
+if __name__ == "__main__":
+    make_ascii_svg(SRC, OUT)
