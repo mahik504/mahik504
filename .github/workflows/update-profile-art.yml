@@ -14,6 +14,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-solar-profile
+  cancel-in-progress: false
+
 jobs:
   refresh-profile:
     runs-on: ubuntu-latest

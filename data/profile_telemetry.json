@@ -5,49 +5,149 @@
   "following": 5,
   "public_repos": 12,
   "total_stars": 11,
-  "generated_at": "2026-12-08T15:55:57Z",
+  "total_authored_files": 879,
+  "generated_at": "2026-12-08T16:23:00Z",
   "languages": [
     {
-      "name": "JavaScript",
-      "bytes": 5429117,
-      "percent": 40.2,
-      "percent_int": 40,
-      "repo_count": 2
-    },
-    {
-      "name": "HTML",
-      "bytes": 2589282,
-      "percent": 19.2,
-      "percent_int": 19,
-      "repo_count": 2
+      "name": "Python",
+      "bytes": 1497580,
+      "files": 242,
+      "repo_count": 7,
+      "percent": 29.5,
+      "percent_int": 30
     },
     {
       "name": "TypeScript",
-      "bytes": 1545696,
-      "percent": 11.5,
-      "percent_int": 12,
-      "repo_count": 3
-    },
-    {
-      "name": "Python",
-      "bytes": 1412483,
-      "percent": 10.5,
-      "percent_int": 10,
-      "repo_count": 3
+      "bytes": 1275403,
+      "files": 288,
+      "repo_count": 6,
+      "percent": 25.2,
+      "percent_int": 25
     },
     {
       "name": "Go",
       "bytes": 1264179,
-      "percent": 9.4,
-      "percent_int": 9,
-      "repo_count": 1
+      "files": 184,
+      "repo_count": 1,
+      "percent": 24.9,
+      "percent_int": 25
     },
     {
-      "name": "Jupyter Notebook",
-      "bytes": 1102167,
-      "percent": 8.2,
-      "percent_int": 8,
-      "repo_count": 1
+      "name": "JavaScript",
+      "bytes": 736376,
+      "files": 125,
+      "repo_count": 7,
+      "percent": 14.5,
+      "percent_int": 14
+    },
+    {
+      "name": "HTML/CSS",
+      "bytes": 244107,
+      "files": 15,
+      "repo_count": 8,
+      "percent": 4.8,
+      "percent_int": 5
+    },
+    {
+      "name": "Shell",
+      "bytes": 52926,
+      "files": 24,
+      "repo_count": 4,
+      "percent": 1.0,
+      "percent_int": 1
+    }
+  ],
+  "orbit_planets": [
+    {
+      "index": 0,
+      "repo": "AstroVerse",
+      "label": "AstroVerse",
+      "color": "#38bdf8",
+      "ring": true,
+      "radius": 18.0,
+      "dur": 18.0,
+      "begin": -2.5,
+      "moons": [
+        "Python",
+        "TypeScript"
+      ],
+      "stars": 2
+    },
+    {
+      "index": 1,
+      "repo": "limitless-claude",
+      "label": "limitless-claude",
+      "color": "#f5c451",
+      "ring": false,
+      "radius": 17.5,
+      "dur": 26.0,
+      "begin": -14.2,
+      "moons": [
+        "JavaScript",
+        "Shell"
+      ],
+      "stars": 4
+    },
+    {
+      "index": 2,
+      "repo": "orchestra-workflow",
+      "label": "orchestra-workflow",
+      "color": "#818cf8",
+      "ring": true,
+      "radius": 16.5,
+      "dur": 36.0,
+      "begin": -9.0,
+      "moons": [
+        "Go",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "stars": 1
+    },
+    {
+      "index": 3,
+      "repo": "XplainAI",
+      "label": "XplainAI",
+      "color": "#34d399",
+      "ring": false,
+      "radius": 16.0,
+      "dur": 46.0,
+      "begin": -31.5,
+      "moons": [
+        "Python",
+        "TypeScript"
+      ],
+      "stars": 1
+    },
+    {
+      "index": 4,
+      "repo": "Code-and-Paint",
+      "label": "Code&Paint",
+      "color": "#fb7185",
+      "ring": false,
+      "radius": 14.5,
+      "dur": 58.0,
+      "begin": -18.8,
+      "moons": [
+        "HTML/CSS",
+        "JavaScript"
+      ],
+      "stars": 0
+    },
+    {
+      "index": 5,
+      "repo": "lyra",
+      "label": "LYRA",
+      "color": "#60a5fa",
+      "ring": false,
+      "radius": 14.0,
+      "dur": 72.0,
+      "begin": -56.0,
+      "moons": [
+        "TypeScript",
+        "HTML/CSS"
+      ],
+      "stars": 0
     }
   ],
   "moons": [
@@ -55,44 +155,44 @@
       "index": 1,
       "name": "AstroVerse",
       "url": "https://github.com/mahik504/AstroVerse",
-      "description": "Explainable MoE (EvoMoE) for TESS exoplanet transit vetting with FastAPI and AstroLens.",
+      "description": "EvoMoE exoplanet transit vetting: CNN shape, Transformer fold, and Star physics fused via softmax.",
       "stars": 2,
       "forks": 0,
-      "language": "Jupyter Notebook",
-      "kind": "transit",
+      "language": "Python",
+      "kind": "evomoe",
       "pushed_at": "2026-10-16"
     },
     {
       "index": 2,
       "name": "limitless-claude",
       "url": "https://github.com/mahik504/limitless-claude",
-      "description": "Multi-provider agent runtime v8.5.0. Sub-2s routing across 16 providers; 97/97 tests pass.",
+      "description": "Multi-provider agent gateway on OmniRoute :20128. Six model tiers, 16 providers, sub-2s failover.",
       "stars": 4,
       "forks": 1,
       "language": "JavaScript",
-      "kind": "router",
+      "kind": "omniroute",
       "pushed_at": "2026-11-13"
     },
     {
       "index": 3,
       "name": "orchestra-workflow",
       "url": "https://github.com/mahik504/orchestra-workflow",
-      "description": "Control plane v5.5.0 for Cursor, Claude Code, Antigravity, and Codex with hash-synced skills.",
+      "description": "Control plane v5.5.0 compiling one skill contract across Cursor, Claude Code, Antigravity & Codex.",
       "stars": 1,
       "forks": 0,
-      "language": "JavaScript",
-      "kind": "control",
+      "language": "Go",
+      "kind": "controlplane",
       "pushed_at": "2026-11-13"
     },
     {
       "index": 4,
       "name": "XplainAI",
       "url": "https://github.com/mahik504/XplainAI",
-      "description": "Explainable research workspace from IIIT Pune finals. Claims, evidence chunks, 2D/3D graph.",
+      "description": "Evidence-first research OS decomposing claims into bounding-box chunks and 3D knowledge graphs.",
       "stars": 1,
       "forks": 0,
       "language": "Python",
-      "kind": "graph",
+      "kind": "epistemic",
       "pushed_at": "2026-10-25"
     }
   ],
@@ -106,6 +206,74 @@
       "repo": "orchestra-workflow",
       "language": "JavaScript",
       "pushed_at": "2026-11-13"
+    },
+    {
+      "repo": "Code-Colors",
+      "language": "HTML",
+      "pushed_at": "2026-11-05"
     }
-  ]
+  ],
+  "cadence": {
+    "commits_sampled": 253,
+    "ist_hours": [
+      29,
+      26,
+      8,
+      3,
+      1,
+      3,
+      0,
+      0,
+      1,
+      6,
+      4,
+      20,
+      22,
+      12,
+      25,
+      15,
+      9,
+      8,
+      13,
+      7,
+      5,
+      12,
+      13,
+      11
+    ],
+    "weekdays": [
+      {
+        "day": "Mon",
+        "count": 18
+      },
+      {
+        "day": "Tue",
+        "count": 66
+      },
+      {
+        "day": "Wed",
+        "count": 37
+      },
+      {
+        "day": "Thu",
+        "count": 30
+      },
+      {
+        "day": "Fri",
+        "count": 53
+      },
+      {
+        "day": "Sat",
+        "count": 24
+      },
+      {
+        "day": "Sun",
+        "count": 25
+      }
+    ],
+    "peak_hour_ist": 0,
+    "night_commits": 102,
+    "day_commits": 121,
+    "top_day": "Tue"
+  }
 }
