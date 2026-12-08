@@ -6,7 +6,7 @@
   "public_repos": 12,
   "total_stars": 11,
   "total_authored_files": 879,
-  "generated_at": "2026-12-08T21:11:10Z",
+  "generated_at": "2026-12-08T21:38:25Z",
   "languages": [
     {
       "name": "Python",
@@ -64,9 +64,9 @@
       "label": "AstroVerse",
       "color": "#38bdf8",
       "ring": true,
-      "radius": 18.0,
-      "dur": 18.0,
-      "begin": -2.5,
+      "radius": 14.0,
+      "dur": 22.0,
+      "begin": -13.64,
       "moons": [
         "Python",
         "TypeScript"
@@ -79,9 +79,9 @@
       "label": "limitless-claude",
       "color": "#f5c451",
       "ring": false,
-      "radius": 17.5,
-      "dur": 26.0,
-      "begin": -14.2,
+      "radius": 13.5,
+      "dur": 32.0,
+      "begin": -4.48,
       "moons": [
         "JavaScript",
         "Shell"
@@ -94,9 +94,9 @@
       "label": "orchestra-workflow",
       "color": "#818cf8",
       "ring": true,
-      "radius": 16.5,
-      "dur": 36.0,
-      "begin": -9.0,
+      "radius": 13.0,
+      "dur": 44.0,
+      "begin": -37.84,
       "moons": [
         "Go",
         "JavaScript",
@@ -110,9 +110,9 @@
       "label": "XplainAI",
       "color": "#34d399",
       "ring": false,
-      "radius": 16.0,
-      "dur": 46.0,
-      "begin": -31.5,
+      "radius": 12.8,
+      "dur": 58.0,
+      "begin": -20.88,
       "moons": [
         "Python",
         "TypeScript"
@@ -125,9 +125,9 @@
       "label": "Code&Paint",
       "color": "#fb7185",
       "ring": false,
-      "radius": 14.5,
-      "dur": 58.0,
-      "begin": -18.8,
+      "radius": 12.2,
+      "dur": 74.0,
+      "begin": -54.76,
       "moons": [
         "HTML/CSS",
         "JavaScript"
@@ -140,9 +140,9 @@
       "label": "LYRA",
       "color": "#60a5fa",
       "ring": false,
-      "radius": 14.0,
-      "dur": 72.0,
-      "begin": -56.0,
+      "radius": 11.8,
+      "dur": 92.0,
+      "begin": -3.68,
       "moons": [
         "TypeScript",
         "HTML/CSS"

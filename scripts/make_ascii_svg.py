@@ -44,10 +44,10 @@ ART_H = ROWS * CELL_H
 # Monotonic ink-density ramp for dark canvas: space + soft dot + Unicode shade blocks
 RAMP = " .░▒▓█"
 
-BG_TOP = "#091124"
-BG_BOT = "#040711"
-FRAME = "#1e293b"
-TITLE_TEXT = "#8b9bb4"
+BG_TOP = "#0c121e"
+BG_BOT = "#070a12"
+FRAME = "#1f293d"
+TITLE_TEXT = "#94a3b8"
 INK = "#e2e8f6"
 GOLD = "#f3b93f"
 
@@ -147,24 +147,23 @@ def make_ascii_svg(src_path: str, out_path: str) -> None:
         '<linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1">',
         f'<stop offset="0%" stop-color="{BG_TOP}"/><stop offset="100%" stop-color="{BG_BOT}"/>',
         '</linearGradient>',
-        '<radialGradient id="pglow" cx="50%" cy="46%" r="55%">',
-        '<stop offset="0%" stop-color="#f5c451" stop-opacity="0.08"/>',
-        '<stop offset="65%" stop-color="#38bdf8" stop-opacity="0.03"/>',
-        '<stop offset="100%" stop-color="#060913" stop-opacity="0"/>',
-        '</radialGradient>',
+        '<linearGradient id="prim" x1="0" y1="0" x2="0" y2="1">',
+        '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>',
+        '<stop offset="30%" stop-color="#94a3b8" stop-opacity="0.08"/>',
+        '<stop offset="100%" stop-color="#475569" stop-opacity="0.04"/>',
+        '</linearGradient>',
         '</defs>',
         f'<rect width="{CARD_W}" height="{CANVAS_H}" rx="20" fill="url(#pbg)"/>',
-        f'<rect width="{CARD_W}" height="{CANVAS_H}" rx="20" fill="url(#pglow)"/>',
-        build_stars(),
-        f'<rect x="1" y="1" width="{CARD_W-2}" height="{CANVAS_H-2}" rx="20" fill="none" stroke="{FRAME}" stroke-width="2"/>',
-        f'<line x1="0" y1="{TITLEBAR_H}" x2="{CARD_W}" y2="{TITLEBAR_H}" stroke="{FRAME}" stroke-width="1.5"/>',
+        build_stars(count=28),
+        f'<rect x="0.75" y="0.75" width="{CARD_W-1.5}" height="{CANVAS_H-1.5}" rx="20" fill="none" stroke="url(#prim)" stroke-width="1.3"/>',
+        f'<line x1="0" y1="{TITLEBAR_H}" x2="{CARD_W}" y2="{TITLEBAR_H}" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>',
     ]
 
     for i, dotcol in enumerate(["#ff5f56", "#ffbd2e", "#27c93f"]):
         parts.append(f'<circle cx="{CHROME_PAD_X + i*26}" cy="{TITLEBAR_H/2}" r="7.5" fill="{dotcol}"/>')
     parts.append(
         f'<text x="{CARD_W/2}" y="{TITLEBAR_H/2 + 6}" fill="{TITLE_TEXT}" '
-        f'font-size="18" text-anchor="middle">mahik504@cosmos: ~$ ./portrait.sh</text>'
+        f'font-size="18" text-anchor="middle">mahik504@cosmos:~$ ./portrait.sh</text>'
     )
 
     for ry, line in enumerate(rows_txt):
@@ -198,7 +197,7 @@ def make_ascii_svg(src_path: str, out_path: str) -> None:
 
     status_line_y = CANVAS_H - STATUS_H
     status_y = status_line_y + 31
-    parts.append(f'<line x1="0" y1="{status_line_y}" x2="{CARD_W}" y2="{status_line_y}" stroke="{FRAME}" stroke-width="1.5"/>')
+    parts.append(f'<line x1="0" y1="{status_line_y}" x2="{CARD_W}" y2="{status_line_y}" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>')
     prompt_str = "mahik504@cosmos:~$ whoami "
     name_str = "Mahaveer Singh Gehlot"
     cursor_anim = (
