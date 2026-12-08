@@ -42,31 +42,40 @@ ART_H = ROWS * CELL_H
 
 # Dark-background ramp: 0 (space) -> " ", brightest highlights -> "@"
 RAMP = " .`:-=+*#%@"
-CONTRAST = 1.14
-BRIGHTNESS = 1.00
-GAMMA = 1.14
-BLACK_FLOOR = 0.09  # anything darker maps to space
+CONTRAST = 1.18
+BRIGHTNESS = 1.02
+GAMMA = 1.04
+BLACK_FLOOR = 0.07  # anything darker maps to space
 
-BG_TOP = "#0b1120"
-BG_BOT = "#060913"
+BG_TOP = "#091124"
+BG_BOT = "#040711"
 FRAME = "#1e293b"
-TITLE_TEXT = "#7d889d"
-INK = "#dce5f4"
-GOLD = "#f5c451"
+TITLE_TEXT = "#8b9bb4"
+INK = "#e6ecf8"
+GOLD = "#f3b93f"
 
 ROW_DUR = 5.2 / max(1, ROWS)
 STAGGER = ROW_DUR
 
 
-def build_stars(seed: int = 504, count: int = 38) -> str:
+def build_stars(seed: int = 504, count: int = 44) -> str:
     rng = random.Random(seed)
     stars = []
-    for _ in range(count):
+    for idx in range(count):
         sx = rng.uniform(16, CARD_W - 16)
         sy = rng.uniform(TITLEBAR_H + 14, CANVAS_H - STATUS_H - 14)
         sr = rng.uniform(0.7, 1.5)
-        so = rng.uniform(0.18, 0.55)
-        stars.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{sr:.2f}" fill="#cbd5e1" opacity="{so:.2f}"/>')
+        so = rng.uniform(0.18, 0.58)
+        col = "#fde68a" if idx % 6 == 0 else "#cbd5e1"
+        if idx % 9 == 0:
+            s = sr * 3.0
+            stars.append(
+                f'<path d="M{sx:.1f},{sy-s:.1f} L{sx+s*0.25:.1f},{sy-s*0.25:.1f} L{sx+s:.1f},{sy:.1f} '
+                f'L{sx+s*0.25:.1f},{sy+s*0.25:.1f} L{sx:.1f},{sy+s:.1f} L{sx-s*0.25:.1f},{sy+s*0.25:.1f} '
+                f'L{sx-s:.1f},{sy:.1f} L{sx-s*0.25:.1f},{sy-s*0.25:.1f} Z" fill="{col}" opacity="{so:.2f}"/>'
+            )
+        else:
+            stars.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{sr:.2f}" fill="{col}" opacity="{so:.2f}"/>')
     return "".join(stars)
 
 

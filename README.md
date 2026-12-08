@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/solar-orbits.svg" width="100%" alt="Mahaveer Singh Gehlot Solar System: projects orbiting as planets with language moons and recent pushes as comets" />
+<img src="./assets/solar-orbits.svg" width="100%" alt="Mahaveer Singh Gehlot Interstellar Solar System: projects orbiting as planets with custom project emblems and language moons" />
 
 <sub>I am the sun; my projects are the planets and their languages the moons.</sub>
 
@@ -9,6 +9,10 @@
 <h3><code>mahik504@cosmos ~ $ whoami</code></h3>
 
 <p align="center"><img src="./assets/portrait-ascii.svg" width="42%" alt="Animated monochrome ASCII portrait of Mahaveer Singh Gehlot" /><img src="./assets/solar-about.svg" width="57.9%" alt="THE SUN: Mahaveer Singh Gehlot neofetch telemetry" /></p>
+
+<br>
+
+<p align="center"><img src="./assets/solar-milestones.svg" width="100%" alt="Telemetry highlights and verified engineering milestones" /></p>
 
 <br>
 
@@ -26,9 +30,45 @@
 
 <h3><code>mahik504@cosmos ~ $ ./orbit-log.sh</code></h3>
 
-<p align="center"><img src="./assets/solar-log.svg" width="100%" alt="ORBIT LOG: 53-week cosmic contribution heatmap and streaks" /></p>
+<p align="center"><img src="./assets/solar-log.svg" width="100%" alt="ORBIT LOG: 53-week Interstellar contribution heatmap and streaks" /></p>
 
 <br>
+
+<p align="center"><img src="./assets/solar-arcade.svg" width="100%" alt="ENDURANCE SWEEP: animated spacecraft harvesting 53 weeks of commits" /></p>
+
+</div>
+
+<!-- TELEMETRY:START -->
+<details>
+<summary><code>&#9654; Inspect daily &amp; monthly commit log (701 revolutions across 104 active days)</code></summary>
+
+| Month | Commits |
+| --- | --- |
+| `2026-12` | `13` commits |
+| `2026-11` | `224` commits |
+| `2026-10` | `171` commits |
+| `2026-09` | `169` commits |
+| `2026-08` | `105` commits |
+| `2026-07` | `13` commits |
+| `2026-06` | `3` commits |
+| `2026-04` | `3` commits |
+
+| Peak Date | Commits |
+| --- | --- |
+| `2026-08-18` | `46` commits |
+| `2026-11-08` | `43` commits |
+| `2026-09-04` | `29` commits |
+| `2026-11-13` | `27` commits |
+| `2026-08-19` | `24` commits |
+
+<sub>Current streak: 2 days &middot; Longest streak: 23 days (2026-11-10 to 2026-12-02)</sub>
+
+</details>
+<!-- TELEMETRY:END -->
+
+<br>
+
+<div align="center">
 
 <p align="center"><img src="./assets/solar-rhythm.svg" width="100%" alt="SOLAR CADENCE: 24-hour IST polar commit clock and weekday velocity" /></p>
 
