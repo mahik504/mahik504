@@ -49,12 +49,12 @@ CYAN = "#38bdf8"       # Ice Cyan
 INDIGO = "#6366f1"
 
 ORBIT_RADII = [
-    (138, 88),
-    (186, 114),
-    (234, 140),
-    (282, 166),
-    (330, 192),
-    (378, 218),
+    (132, 78),
+    (178, 100),
+    (224, 122),
+    (270, 144),
+    (316, 166),
+    (362, 188),
 ]
 
 LANG_META = {
@@ -138,19 +138,25 @@ def card_shell(
     glitter: bool = False,
     twinkle: bool = False,
 ) -> str:
-    """Obsidian glass card with subtle specular top-edge catchlight and restrained surface depth."""
+    """Apple Obsidian Glass card with optical top-left glass sheen and specular hairline rim."""
     return (
         f'<defs>'
         f'<linearGradient id="{grad_id}" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0%" stop-color="{BG_TOP}"/><stop offset="48%" stop-color="{BG_MID}"/><stop offset="100%" stop-color="{BG_DEEP}"/>'
         f'</linearGradient>'
+        f'<linearGradient id="{grad_id}_sheen" x1="0" y1="0" x2="0.85" y2="0.75">'
+        f'<stop offset="0%" stop-color="#ffffff" stop-opacity="0.042"/>'
+        f'<stop offset="38%" stop-color="#bae6fd" stop-opacity="0.012"/>'
+        f'<stop offset="70%" stop-color="#ffffff" stop-opacity="0"/>'
+        f'</linearGradient>'
         f'<linearGradient id="{grad_id}_rim" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>'
+        f'<stop offset="0%" stop-color="#ffffff" stop-opacity="0.20"/>'
         f'<stop offset="28%" stop-color="#94a3b8" stop-opacity="0.08"/>'
         f'<stop offset="100%" stop-color="#475569" stop-opacity="0.05"/>'
         f'</linearGradient>'
         f'</defs>'
         f'<rect width="{w}" height="{h}" rx="{rx}" fill="url(#{grad_id})"/>'
+        f'<rect width="{w}" height="{h}" rx="{rx}" fill="url(#{grad_id}_sheen)"/>'
         f'{starfield(w, h, star_count, seed, twinkle=twinkle, glitter=glitter, static=static)}'
         f'<rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="{rx}" fill="none" stroke="url(#{grad_id}_rim)" stroke-width="1.2"/>'
     )
@@ -274,8 +280,8 @@ def kuiper_belt_svg(cx: float, cy: float, static: bool) -> str:
     dots = []
     for idx in range(44):
         ang = rng.uniform(0, 2 * math.pi)
-        rx = rng.uniform(346, 364)
-        ry = rx * 0.568
+        rx = rng.uniform(332, 348)
+        ry = rx * 0.525
         px = cx + rx * math.cos(ang)
         py = cy + ry * math.sin(ang)
         r = rng.uniform(0.65, 1.35)
@@ -292,15 +298,15 @@ def kuiper_belt_svg(cx: float, cy: float, static: bool) -> str:
 
 
 def render_orbits(telemetry: dict, contrib: dict, static: bool) -> str:
-    """Interstellar hero: Gargantua lensing Sun (GitHub avatar), 6 spaced orbits, moons & Kuiper dust."""
-    w, h = 880, 600
-    cx, cy = 440.0, 304.0
+    """Compact Interstellar hero: Gargantua lensing Sun, 6 spaced orbits, moons & Kuiper belt."""
+    w, h = 880, 516
+    cx, cy = 440.0, 260.0
     avatar_b64 = sun_portrait_b64()
     planets = telemetry.get("orbit_planets", [])[:6]
     comets = telemetry.get("comets", [])[:3]
 
     css = """
-    @keyframes cometFade { 0% { opacity: 0; } 8% { opacity: 0.9; } 68% { opacity: 0.9; } 84% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes cometFade { 0% { opacity: 0; } 10% { opacity: 0.9; } 56% { opacity: 0.85; } 72% { opacity: 0; } 100% { opacity: 0; } }
     @keyframes orbitReveal { from { opacity: 0; } to { opacity: 1; } }
     .comet { opacity: 0; animation: cometFade 12s linear infinite; }
     .planets-layer { opacity: 0; animation: orbitReveal 0.45s ease-out 0.25s forwards; }
@@ -328,22 +334,22 @@ def render_orbits(telemetry: dict, contrib: dict, static: bool) -> str:
         f'width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
         f'aria-label="Mahaveer Singh Gehlot Solar System">',
         f'<style>{css}</style>',
-        card_shell(w, h, 18, "orbitbg", 148, 504, static=static, glitter=True, twinkle=True),
+        card_shell(w, h, 18, "orbitbg", 136, 504, static=static, glitter=True, twinkle=True),
         '<defs>',
         '<radialGradient id="gargantuaCorona" cx="50%" cy="50%" r="50%">'
-        '<stop offset="0%" stop-color="#fffdf1" stop-opacity="0.48"/>'
-        '<stop offset="42%" stop-color="#f3b93f" stop-opacity="0.22"/>'
-        '<stop offset="75%" stop-color="#c86400" stop-opacity="0.06"/>'
+        '<stop offset="0%" stop-color="#fffdf1" stop-opacity="0.52"/>'
+        '<stop offset="40%" stop-color="#f3b93f" stop-opacity="0.24"/>'
+        '<stop offset="74%" stop-color="#c86400" stop-opacity="0.06"/>'
         '<stop offset="100%" stop-color="#070a12" stop-opacity="0"/>'
         '</radialGradient>',
         '<linearGradient id="accretionArc" x1="0" y1="0" x2="1" y2="0">'
-        '<stop offset="0%" stop-color="#c86400" stop-opacity="0.06"/>'
-        '<stop offset="35%" stop-color="#f3b93f" stop-opacity="0.72"/>'
-        '<stop offset="50%" stop-color="#fffdf1" stop-opacity="0.92"/>'
-        '<stop offset="65%" stop-color="#f3b93f" stop-opacity="0.72"/>'
-        '<stop offset="100%" stop-color="#c86400" stop-opacity="0.06"/>'
+        '<stop offset="0%" stop-color="#c86400" stop-opacity="0.05"/>'
+        '<stop offset="30%" stop-color="#f3b93f" stop-opacity="0.72"/>'
+        '<stop offset="50%" stop-color="#fffdf1" stop-opacity="0.95"/>'
+        '<stop offset="70%" stop-color="#f3b93f" stop-opacity="0.72"/>'
+        '<stop offset="100%" stop-color="#c86400" stop-opacity="0.05"/>'
         '</linearGradient>',
-        f'<clipPath id="sunClip"><circle cx="{cx:.0f}" cy="{cy:.0f}" r="34"/></clipPath>',
+        f'<clipPath id="sunClip"><circle cx="{cx:.0f}" cy="{cy:.0f}" r="31"/></clipPath>',
         f'<clipPath id="orbitCardClip"><rect width="{w}" height="{h}" rx="18"/></clipPath>',
         '<linearGradient id="cometTailGold" x1="0" y1="0" x2="1" y2="0">'
         '<stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>'
@@ -361,11 +367,11 @@ def render_orbits(telemetry: dict, contrib: dict, static: bool) -> str:
 
     # Top bar: calm sentence case + crisp tabular telemetry
     parts.append(
-        f'<text x="24" y="34" fill="{SILVER}" font-family="{MONO}" font-size="11.5" font-weight="500">'
+        f'<text x="24" y="32" fill="{SILVER}" font-family="{MONO}" font-size="11.5" font-weight="500">'
         f'Solar system &#183; @{escape(telemetry["username"])}</text>'
     )
     parts.append(
-        f'<text x="{w - 24}" y="34" fill="{MUTED}" font-family="{MONO}" font-size="11" text-anchor="end">'
+        f'<text x="{w - 24}" y="32" fill="{MUTED}" font-family="{MONO}" font-size="11" text-anchor="end">'
         f'<tspan fill="{GOLD}" font-weight="600">{contrib["total_contributions"]:,}</tspan> revolutions'
         f' &#183; {telemetry["total_authored_files"]} authored files &#183; Pune</text>'
     )
@@ -373,12 +379,12 @@ def render_orbits(telemetry: dict, contrib: dict, static: bool) -> str:
     # Subtle distant pulsar beacon tucked cleanly in calm upper-left corner
     parts.append(
         '<g opacity="0.45">'
-        '<circle cx="72" cy="84" r="14" fill="none" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="0.7" stroke-dasharray="2 4"/>'
-        '<path d="M72,76 L73.2,82.8 L80,84 L73.2,85.2 L72,92 L70.8,85.2 L64,84 L70.8,82.8 Z" fill="#bae6fd"/>'
+        '<circle cx="72" cy="78" r="13" fill="none" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="0.7" stroke-dasharray="2 4"/>'
+        '<path d="M72,70.5 L73.1,76.9 L79.5,78 L73.1,79.1 L72,85.5 L70.9,79.1 L64.5,78 L70.9,76.9 Z" fill="#bae6fd"/>'
         '</g>'
     )
 
-    # Concentric elliptical orbit rings with generous vertical separation (ry +26px per track)
+    # Concentric elliptical orbit rings with guaranteed zero-collision spacing
     for idx, (rx, ry) in enumerate(ORBIT_RADII):
         x_start = cx - rx
         col_o = "#38bdf8" if idx % 2 == 0 else "#f3b93f"
@@ -394,64 +400,72 @@ def render_orbits(telemetry: dict, contrib: dict, static: bool) -> str:
 
     parts.append(kuiper_belt_svg(cx, cy, static))
 
-    # 3 shooting comets gliding along outer deep-space corners (zero planet, header, or footer overlap)
+    # 3 shooting comets strictly inside outer corner margins (fade cleanly before card edge)
     parts.append('<g clip-path="url(#orbitCardClip)">')
     comet_tracks = [
-        ("M595,58 L925,208", 13.5, -2.0, "cometTailGold", GOLD, 24.5),
-        ("M-35,402 L275,548", 15.5, -7.5, "cometTailCyan", CYAN, 25.0),
-        ("M615,546 L925,394", 17.5, -12.0, "cometTailGold", "#a5b4fc", -26.0),
+        ("M585,54 L835,168", 13.5, -2.0, "cometTailGold", GOLD, 24.5),
+        ("M35,342 L265,456", 15.5, -7.5, "cometTailCyan", CYAN, 26.5),
+        ("M585,460 L825,344", 17.5, -12.0, "cometTailGold", "#a5b4fc", -25.8),
     ]
     for idx, (cpath, cdur, cbegin, tail_id, head_col, rot) in enumerate(comet_tracks):
         cname = comets[idx]["repo"] if idx < len(comets) else ""
         if static:
-            sx, sy, srot = [(772, 118, 25), (124, 492, 25), (776, 488, -26)][idx]
+            sx, sy, srot = [(724, 118, 24.5), (146, 398, 26.5), (710, 400, -25.8)][idx]
             parts.append(
                 f'<g transform="translate({sx},{sy}) rotate({srot})">'
-                f'<polygon points="-68,-0.3 0,-2.1 0,2.1 -68,0.3" fill="url(#{tail_id})"/>'
-                f'<circle cx="0" cy="0" r="2.8" fill="#fffdf1"/>'
+                f'<polygon points="-64,-0.3 0,-2.0 0,2.0 -64,0.3" fill="url(#{tail_id})"/>'
+                f'<circle cx="0" cy="0" r="2.6" fill="#fffdf1"/>'
                 f'</g>'
             )
             if cname:
-                parts.append(f'<text x="{sx + 8}" y="{sy + 4}" fill="{MUTED}" font-family="{MONO}" font-size="9.5">{escape(cname)}</text>')
+                anchor = "end" if sx > 650 else "start"
+                tx = sx - 8 if anchor == "end" else sx + 8
+                parts.append(f'<text x="{tx}" y="{sy - 6}" fill="{MUTED}" font-family="{MONO}" font-size="9" text-anchor="{anchor}">{escape(cname)}</text>')
         else:
+            l_anchor = "start" if idx == 1 else "end"
+            l_dx = "9" if idx == 1 else "-9"
             parts.append(
                 f'<g class="comet" style="animation-duration:{cdur}s;animation-delay:{cbegin}s">'
                 f'<g transform="rotate({rot})">'
-                f'<polygon points="-70,-0.3 0,-2.1 0,2.1 -70,0.3" fill="url(#{tail_id})"/>'
-                f'<circle cx="0" cy="0" r="2.8" fill="#fffdf1"/>'
+                f'<polygon points="-64,-0.3 0,-2.0 0,2.0 -64,0.3" fill="url(#{tail_id})"/>'
+                f'<circle cx="0" cy="0" r="2.6" fill="#fffdf1"/>'
                 f'</g>'
-                f'<text x="9" y="-5" fill="{SILVER}" opacity="0.80" font-family="{MONO}" font-size="9">{escape(cname)}</text>'
+                f'<text x="{l_dx}" y="-7" fill="{SILVER}" opacity="0.80" font-family="{MONO}" font-size="8.8" text-anchor="{l_anchor}">{escape(cname)}</text>'
                 f'<animateMotion dur="{cdur}s" begin="{cbegin}s" repeatCount="indefinite" path="{cpath}"/>'
                 f'</g>'
             )
     parts.append('</g>')
 
-    # Center Gargantua Sun + Portrait + Relativistic Accretion Lensing Ring
+    # Center Gargantua Sun + Portrait + Relativistic Lensing Accretion Disk
     if not static:
         parts.append(
-            f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="70" fill="url(#gargantuaCorona)">'
-            f'<animate attributeName="r" values="66;76;66" dur="5.2s" repeatCount="indefinite"/>'
+            f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="64" fill="url(#gargantuaCorona)">'
+            f'<animate attributeName="r" values="60;70;60" dur="5.2s" repeatCount="indefinite"/>'
             f'</circle>'
         )
         parts.append(
-            f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="43" fill="none" stroke="{GOLD}" stroke-opacity="0.30" stroke-width="1" stroke-dasharray="2.5 5">'
+            f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="39" fill="none" stroke="{GOLD}" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2.5 5">'
             f'<animateTransform attributeName="transform" type="rotate" from="0 {cx:.0f} {cy:.0f}" to="360 {cx:.0f} {cy:.0f}" dur="48s" repeatCount="indefinite"/>'
             f'</circle>'
         )
     else:
-        parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="70" fill="url(#gargantuaCorona)"/>')
-        parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="43" fill="none" stroke="{GOLD}" stroke-opacity="0.30" stroke-width="1" stroke-dasharray="2.5 5"/>')
+        parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="64" fill="url(#gargantuaCorona)"/>')
+        parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="39" fill="none" stroke="{GOLD}" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2.5 5"/>')
 
+    # Relativistic lensed upper warp + horizontal Doppler accretion plane
     parts.append(
-        f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="64" ry="12.5" transform="rotate(-10 {cx:.0f} {cy:.0f})" '
-        f'fill="none" stroke="url(#accretionArc)" stroke-width="2" opacity="0.85"/>'
+        f'<path d="M{cx - 42:.0f},{cy:.0f} a42,35 0 0,1 84,0" fill="none" stroke="{GOLD}" stroke-opacity="0.22" stroke-width="1.2"/>'
     )
     parts.append(
-        f'<image href="data:image/jpeg;base64,{avatar_b64}" x="{cx - 34:.0f}" y="{cy - 34:.0f}" width="68" height="68" '
+        f'<ellipse cx="{cx:.0f}" cy="{cy:.0f}" rx="59" ry="11.5" transform="rotate(-10 {cx:.0f} {cy:.0f})" '
+        f'fill="none" stroke="url(#accretionArc)" stroke-width="1.9" opacity="0.88"/>'
+    )
+    parts.append(
+        f'<image href="data:image/jpeg;base64,{avatar_b64}" x="{cx - 31:.0f}" y="{cy - 31:.0f}" width="62" height="62" '
         f'clip-path="url(#sunClip)" preserveAspectRatio="xMidYMid slice"/>'
     )
-    parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="34.5" fill="none" stroke="{GOLD}" stroke-width="2"/>')
-    parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="36" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="0.8"/>')
+    parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="31.5" fill="none" stroke="{GOLD}" stroke-width="1.9"/>')
+    parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="33" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="0.8"/>')
 
     # Orbiting Project Planets with Phase-Staggered Timing & Clean Readable Labels
     parts.append('<g class="planets-layer">')
@@ -600,13 +614,13 @@ def render_about_neofetch(telemetry: dict, contrib: dict, static: bool) -> str:
     y += 40
     parts.append(
         f'<g class="ln" style="animation-delay:0.19s">'
-        f'<text x="{pad_x}" y="{y}" fill="{SILVER}" font-family="{SANS}" font-size="21">CS undergrad in Pune. Building explainable ML pipelines,</text>'
+        f'<text x="{pad_x}" y="{y}" fill="{SILVER}" font-family="{SANS}" font-size="21">AI Engineer &amp; CS undergrad in Pune. Building explainable</text>'
         f'</g>'
     )
     y += 30
     parts.append(
         f'<g class="ln" style="animation-delay:0.24s">'
-        f'<text x="{pad_x}" y="{y}" fill="{SILVER}" font-family="{SANS}" font-size="21">multi-provider runtimes, and open-source tools you can run.</text>'
+        f'<text x="{pad_x}" y="{y}" fill="{SILVER}" font-family="{SANS}" font-size="21">ML systems, multi-provider agent runtimes, and open tools.</text>'
         f'</g>'
     )
     y += 28
@@ -626,9 +640,9 @@ def render_about_neofetch(telemetry: dict, contrib: dict, static: bool) -> str:
         y += 50
 
     pills = [
+        ("AI Engineer", GOLD),
         ("MIT-WPU Pune", SILVER),
-        ("ML + Systems", CYAN),
-        ("Open source", GOLD),
+        ("ML & Systems", CYAN),
     ]
     px_cursor = pad_x
     pill_y = h - status_h - 54
