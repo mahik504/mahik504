@@ -8,15 +8,17 @@
 
 <h3><code>mahik504@cosmos ~ $ whoami</code></h3>
 
-<p align="center"><img src="./assets/portrait-ascii.svg" width="42%" alt="Animated monochrome ASCII portrait of Mahaveer Singh Gehlot" /><img src="./assets/solar-about.svg" width="57.9%" alt="THE SUN: Mahaveer Singh Gehlot neofetch telemetry" /></p>
+<p align="center"><img src="./assets/portrait-ascii.svg" width="42%" alt="Animated monochrome dithered terminal portrait of Mahaveer Singh Gehlot" /><img src="./assets/solar-about.svg" width="57.9%" alt="THE SUN: Mahaveer Singh Gehlot neofetch telemetry" /></p>
 
-<br>
+<sub>CS undergrad in Pune, usually shipping new experiments past midnight once everything else goes quiet.</sub>
 
-<p align="center"><img src="./assets/solar-milestones.svg" width="100%" alt="Telemetry highlights and verified engineering milestones" /></p>
-
-<br>
+<br><br>
 
 <h3><code>mahik504@cosmos ~ $ ls ./planets</code></h3>
+
+<sub>Four flagship builds where most of my engineering hours live right now.</sub>
+
+<br><br>
 
 <p align="center"><a href="https://github.com/mahik504/AstroVerse"><img src="./assets/moon-01.svg" width="49.9%" alt="Planet 01: AstroVerse" /></a><a href="https://github.com/mahik504/limitless-claude"><img src="./assets/moon-02.svg" width="49.9%" alt="Planet 02: limitless-claude" /></a></p>
 
@@ -26,49 +28,17 @@
 
 <p align="center"><img src="./assets/solar-planets.svg" width="100%" alt="Verified source-code mass across authored files" /></p>
 
-<br>
+<sub>Counted directly across authored source files in public repositories, excluding vendored libraries and build output.</sub>
+
+<br><br>
 
 <h3><code>mahik504@cosmos ~ $ ./orbit-log.sh</code></h3>
 
 <p align="center"><img src="./assets/solar-log.svg" width="100%" alt="ORBIT LOG: 53-week Interstellar contribution heatmap and streaks" /></p>
 
-<br>
+<sub>Heavy clusters usually mean a late-night build sprint or hackathon push; quieter stretches mean reading papers or reworking internals.</sub>
 
-<p align="center"><img src="./assets/solar-arcade.svg" width="100%" alt="ENDURANCE SWEEP: animated spacecraft harvesting 53 weeks of commits" /></p>
-
-</div>
-
-<!-- TELEMETRY:START -->
-<details>
-<summary><code>&#9654; Inspect daily &amp; monthly commit log (701 revolutions across 104 active days)</code></summary>
-
-| Month | Commits |
-| --- | --- |
-| `2026-12` | `13` commits |
-| `2026-11` | `224` commits |
-| `2026-10` | `171` commits |
-| `2026-09` | `169` commits |
-| `2026-08` | `105` commits |
-| `2026-07` | `13` commits |
-| `2026-06` | `3` commits |
-| `2026-04` | `3` commits |
-
-| Peak Date | Commits |
-| --- | --- |
-| `2026-08-18` | `46` commits |
-| `2026-11-08` | `43` commits |
-| `2026-09-04` | `29` commits |
-| `2026-11-13` | `27` commits |
-| `2026-08-19` | `24` commits |
-
-<sub>Current streak: 2 days &middot; Longest streak: 23 days (2026-11-10 to 2026-12-02)</sub>
-
-</details>
-<!-- TELEMETRY:END -->
-
-<br>
-
-<div align="center">
+<br><br>
 
 <p align="center"><img src="./assets/solar-rhythm.svg" width="100%" alt="SOLAR CADENCE: 24-hour IST polar commit clock and weekday velocity" /></p>
 
@@ -79,13 +49,16 @@
 > *"For my part I know nothing with any certainty, but the sight of the stars makes me dream."*
 > <br><sub>Vincent van Gogh, Letter 638 (1888)</sub>
 
-I study computer science at MIT World Peace University in Pune. Most of my best work happens in two stretches: focused afternoon blocks and late-night sessions past 1 AM when everything goes quiet.
+I study computer science at MIT World Peace University in Pune. Most of my deep work happens in two shifts: focused afternoon builds and late-night sessions after 1 AM when everything finally slows down.
 
-I get restless around software that hides how it reached an answer. That habit shows up in [AstroVerse](https://github.com/mahik504/AstroVerse), where three neural experts examine a light curve and return their softmax weights alongside the score, and in [XplainAI](https://github.com/mahik504/XplainAI), where every generated claim stays linked to source chunks on an inspectable 3D graph. The same instinct drives [limitless-claude](https://github.com/mahik504/limitless-claude) and [orchestra-workflow](https://github.com/mahik504/orchestra-workflow), keeping multi-provider coding agents reliable under real rate limits and messy editor workflows.
+Software frustrates me when it hides how it reached an answer. That annoyance is why I built [AstroVerse](https://github.com/mahik504/AstroVerse) to expose softmax expert weights beside every exoplanet score, and why [XplainAI](https://github.com/mahik504/XplainAI) anchors every summary claim back to source chunks on an interactive 3D graph. The same habit drives [limitless-claude](https://github.com/mahik504/limitless-claude) and [orchestra-workflow](https://github.com/mahik504/orchestra-workflow), keeping multi-provider agent loops fast and predictable when real API limits hit.
 
-Most student work ends up as a static screenshot in a lab report. I prefer keeping mine running in public repositories that anyone can clone, test, and read line by line.
+I like learning systems by building my own version from scratch. If something feels clunky or overly repetitive, I will happily spend a weekend writing a better tool around it and pushing it here so anyone else can clone and run it too.
 
 ### Other work in orbit
+
+> *"What I cannot create, I do not understand."*
+> <br><sub>Richard Feynman, Caltech blackboard (1988)</sub>
 
 | Repository | What it does | Stack |
 | --- | --- | --- |
@@ -98,7 +71,7 @@ Most student work ends up as a static screenshot in a lab report. I prefer keepi
 | [**Evocentric**](https://github.com/aryan-dani/Evocentric) | EV-charging operations platform built with [Aryan Dani](https://github.com/aryan-dani) that grew far past its original DBMS project scope. | `TypeScript, SQL` |
 | [**dsa**](https://github.com/mahik504/dsa) | LeetCode and HackerRank problem writeups kept strictly to solutions I can derive and explain without notes. | `Python, C++` |
 
-If you want to collaborate or talk through any repository here, open an issue or send a note.
+If you are building around developer tooling, explainable ML, or generative graphics and want to trade ideas, open an issue on any repo or drop me a note. Always glad to talk architecture or debug something interesting together.
 
 <br>
 

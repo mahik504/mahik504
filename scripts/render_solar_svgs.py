@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the Interstellar Solar System SVG suite + interactive README log for mahik504.
+"""Render the Interstellar Solar System SVG suite for mahik504.
 
 Generates self-contained animated SVGs in assets/:
   - solar-orbits.svg     (880x550)  Interstellar Gargantua Sun (GitHub avatar), 6 project
@@ -9,12 +9,9 @@ Generates self-contained animated SVGs in assets/:
   - moon-01..04.svg      (440x214)  Detailed Mission-Control animated HUD cards for flagships
   - solar-planets.svg    (880x292)  Verified source-code language mass with Interstellar gradients
   - solar-log.svg        (880x274)  53-week Deep-Space Indigo -> Gargantua Gold heatmap
-  - solar-arcade.svg     (880x210)  "ENDURANCE SWEEP" animated contribution calendar game
-  - solar-rhythm.svg     (880x252)  24h IST polar commit clock & 7-day engineering cadence
-  - solar-milestones.svg (880x124)  Verified engineering milestones & GitHub highlights strip
+  - solar-rhythm.svg     (880x250)  24h IST polar commit clock & 7-day engineering cadence
 
-Also updates the <!-- TELEMETRY:START --> ... <!-- TELEMETRY:END --> interactive <details>
-monthly/peak-day explorer inside README.md. Supports STATIC=1 for frozen QA snapshots.
+Supports STATIC=1 for frozen QA snapshots.
 """
 from __future__ import annotations
 
@@ -34,7 +31,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 ASSETS = os.path.join(ROOT, "assets")
 DATA = os.path.join(ROOT, "data")
-README_PATH = os.path.join(ROOT, "README.md")
 
 SANS = "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace"
@@ -1109,85 +1105,6 @@ def render_orbit_log(contrib: dict, static: bool) -> str:
     return "".join(parts)
 
 
-def render_arcade(contrib: dict, static: bool) -> str:
-    """ENDURANCE: CONTRIBUTION SWEEP — animated spacecraft harvesting real GitHub commit nodes."""
-    w, h = 880, 214
-    grid = build_contrib_grid(contrib["days"])
-
-    pad_x = 28
-    grid_x = 58
-    grid_y = 86
-    cell = 11.2
-    gap = 3.2
-    step = cell + gap
-    sweep_dur = 12.0
-
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Endurance Contribution Sweep Arcade Game">',
-        card_shell(w, h, 14, "arcbg", 74, 3072, "50%", "35%", static=static),
-        f'<text x="{pad_x}" y="32" fill="{GOLD}" font-family="{MONO}" font-size="11.5" font-weight="600" letter-spacing="2.4">'
-        f'ENDURANCE SWEEP &#183; CONTRIBUTION ARCADE</text>',
-        f'<text x="{w - pad_x}" y="32" fill="{SILVER}" font-family="{MONO}" font-size="10.5" text-anchor="end">'
-        f'SCORE <tspan fill="{GOLD}" font-weight="700">{contrib["total_contributions"]:,}</tspan> NODES'
-        f'  &#183;  STREAK <tspan fill="{CYAN}" font-weight="700">{contrib["longest_streak"]["length"]}D</tspan></text>',
-    ]
-
-    ship_y = 58
-    x_start = grid_x - 16
-    x_end = grid_x + len(grid) * step + 12
-
-    for ci, column in enumerate(grid):
-        gx = grid_x + ci * step
-        frac = ci / max(1, len(grid) - 1)
-        for ri, cdata in enumerate(column):
-            if cdata is None:
-                continue
-            date_s, count, lvl = cdata
-            gy = grid_y + ri * step
-            if count == 0:
-                parts.append(f'<rect x="{gx:.1f}" y="{gy:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="#091020" stroke="#152035" stroke-width="0.6"/>')
-            elif static:
-                parts.append(f'<rect x="{gx:.1f}" y="{gy:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="#f3b93f"/>')
-            else:
-                # Synchronized SMIL fill cycle so cells flash white -> gold right when Endurance passes ci
-                t_hit = max(0.04, min(0.88, frac * 0.92 + ri * 0.004))
-                t_flash = min(0.92, t_hit + 0.03)
-                t_gold = min(0.95, t_hit + 0.07)
-                t_reset = 0.98
-                parts.append(
-                    f'<rect x="{gx:.1f}" y="{gy:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="#1e3a8a">'
-                    f'<animate attributeName="fill" values="#1e3a8a;#1e3a8a;#fffdf1;#f3b93f;#f3b93f;#1e3a8a" '
-                    f'keyTimes="0;{t_hit:.3f};{t_flash:.3f};{t_gold:.3f};{t_reset:.3f};1" '
-                    f'dur="{sweep_dur}s" repeatCount="indefinite"/>'
-                    f'</rect>'
-                )
-
-    # Endurance spinning ring ship + pulsing vertical photon sweep beam
-    beam_anim = "" if static else '<animate attributeName="opacity" values="0.35;0.95;0.35" dur="0.6s" repeatCount="indefinite"/>'
-    ring_anim = "" if static else '<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite"/>'
-    ship_svg = (
-        f'<line x1="0" y1="9" x2="0" y2="112" stroke="{GOLD}" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.75">{beam_anim}</line>'
-        f'<circle cx="0" cy="0" r="11" fill="none" stroke="{INK}" stroke-width="2" stroke-dasharray="3.2 2.2">{ring_anim}</circle>'
-        f'<circle cx="0" cy="0" r="4.6" fill="{GOLD}"/>'
-        f'<circle cx="-13" cy="0" r="2.2" fill="{CYAN}"/>'
-    )
-    if static:
-        parts.append(f'<g transform="translate({grid_x + 42 * step:.1f},{ship_y})">{ship_svg}</g>')
-    else:
-        parts.append(
-            f'<g>{ship_svg}'
-            f'<animateMotion dur="{sweep_dur}s" repeatCount="indefinite" path="M{x_start},{ship_y} L{x_end},{ship_y}"/>'
-            f'</g>'
-        )
-
-    parts.append(
-        f'<text x="{pad_x}" y="{h - 10}" fill="{MUTED}" font-family="{MONO}" font-size="9.5">'
-        f'live svg patrol over 53 weeks of commits &#183; open the explorer below for exact daily/monthly counts</text>'
-    )
-    parts.append('</svg>')
-    return "".join(parts)
-
-
 def render_rhythm(telemetry: dict, contrib: dict, static: bool) -> str:
     w, h = 880, 250
     cadence = telemetry.get("cadence", {})
@@ -1287,93 +1204,6 @@ def render_rhythm(telemetry: dict, contrib: dict, static: bool) -> str:
     return "".join(parts)
 
 
-def render_milestones(telemetry: dict, contrib: dict, static: bool) -> str:
-    """Verified Highlights & GitHub Achievements strip."""
-    w, h = 880, 122
-    css = """
-    @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .ms { opacity: 0; animation: popIn 0.6s ease-out both; }
-    @media (prefers-reduced-motion: reduce) { .ms { animation: none !important; opacity: 1 !important; transform: none !important; } }
-    """
-    if static:
-        css = ".ms { animation: none !important; opacity: 1 !important; transform: none !important; }"
-
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Highlights and Milestones">',
-        f'<style>{css}</style>',
-        card_shell(w, h, 14, "msbg", 42, 4096, "50%", "50%", static=static),
-        f'<text x="28" y="28" fill="{GOLD}" font-family="{MONO}" font-size="10.5" font-weight="600" letter-spacing="2.4">TELEMETRY &#183; HIGHLIGHTS &amp; REACH</text>',
-    ]
-
-    cards = [
-        ("ANNUAL COMMITS", f'{contrib["total_contributions"]:,}', f'{contrib["active_days"]} active days (1y)', GOLD),
-        ("TESTED SYSTEMS", "97 + 247 green", "Limitless + XplainAI suites", CYAN),
-        ("AUTHORED CODE", f'{telemetry["total_authored_files"]} files', "Python · TS · Go · JS · WebGL", "#a5b4fc"),
-        ("GITHUB PROFILE", "Pro · Pull Shark", "YOLO · MIT-WPU Pune", "#34d399"),
-    ]
-    cw = 198
-    gap = 10
-    x0 = 28
-    for idx, (k, val, sub, col) in enumerate(cards):
-        cx = x0 + idx * (cw + gap)
-        delay = 0.08 * idx
-        parts.append(
-            f'<g class="ms" style="animation-delay:{delay:.2f}s">'
-            f'<rect x="{cx}" y="42" width="{cw}" height="64" rx="9" fill="#050914" stroke="#1e2b44" stroke-width="0.9"/>'
-            f'<text x="{cx + 14}" y="60" fill="{MUTED}" font-family="{MONO}" font-size="9" letter-spacing="1.4">{escape(k)}</text>'
-            f'<text x="{cx + 14}" y="81" fill="{col}" font-family="{SANS}" font-size="16" font-weight="700">{escape(val)}</text>'
-            f'<text x="{cx + 14}" y="97" fill="{SILVER}" font-family="{MONO}" font-size="9.5">{escape(sub)}</text>'
-            f'</g>'
-        )
-
-    parts.append('</svg>')
-    return "".join(parts)
-
-
-def update_readme_interactive_log(contrib: dict) -> None:
-    """Refresh the <!-- TELEMETRY:START --> ... <!-- TELEMETRY:END --> drawer in README.md."""
-    if not os.path.exists(README_PATH):
-        return
-    txt = open(README_PATH, encoding="utf-8").read()
-    if "<!-- TELEMETRY:START -->" not in txt or "<!-- TELEMETRY:END -->" not in txt:
-        return
-
-    active_months = [m for m in contrib.get("monthly", []) if m["total"] > 0]
-    top_days = sorted(contrib.get("days", []), key=lambda d: (-d["count"], d["date"]))[:5]
-
-    month_rows = "\n".join(
-        f"| `{m['month']}` | `{m['total']}` commits |"
-        for m in reversed(active_months)
-    )
-    peak_rows = "\n".join(
-        f"| `{d['date']}` | `{d['count']}` commits |"
-        for d in top_days if d["count"] > 0
-    )
-
-    block = (
-        "<!-- TELEMETRY:START -->\n"
-        "<details>\n"
-        f"<summary><code>&#9654; Inspect daily &amp; monthly commit log ({contrib['total_contributions']:,} revolutions across {contrib['active_days']} active days)</code></summary>\n\n"
-        "| Month | Commits |\n| --- | --- |\n"
-        f"{month_rows}\n\n"
-        "| Peak Date | Commits |\n| --- | --- |\n"
-        f"{peak_rows}\n\n"
-        f"<sub>Current streak: {contrib['current_streak']['length']} days &middot; "
-        f"Longest streak: {contrib['longest_streak']['length']} days ({contrib['longest_streak']['start']} to {contrib['longest_streak']['end']})</sub>\n\n"
-        "</details>\n"
-        "<!-- TELEMETRY:END -->"
-    )
-    updated = re.sub(
-        r"<!-- TELEMETRY:START -->.*?<!-- TELEMETRY:END -->",
-        block,
-        txt,
-        flags=re.DOTALL,
-    )
-    with open(README_PATH, "w", encoding="utf-8") as f:
-        f.write(updated)
-    print(f"updated interactive telemetry drawer in {README_PATH}")
-
-
 def write_svg(filename: str, content: str) -> None:
     path = os.path.join(ASSETS, filename)
     os.makedirs(ASSETS, exist_ok=True)
@@ -1393,12 +1223,7 @@ def main() -> None:
         write_svg(f'moon-0{moon["index"]}.svg', render_moon_card(moon, static))
     write_svg("solar-planets.svg", render_planets(telemetry, static))
     write_svg("solar-log.svg", render_orbit_log(contrib, static))
-    write_svg("solar-arcade.svg", render_arcade(contrib, static))
     write_svg("solar-rhythm.svg", render_rhythm(telemetry, contrib, static))
-    write_svg("solar-milestones.svg", render_milestones(telemetry, contrib, static))
-
-    if not static:
-        update_readme_interactive_log(contrib)
 
 
 if __name__ == "__main__":
