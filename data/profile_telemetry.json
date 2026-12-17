@@ -3,48 +3,48 @@
   "name": "Mahaveer Singh Gehlot",
   "followers": 4,
   "following": 5,
-  "public_repos": 13,
+  "public_repos": 14,
   "total_stars": 11,
-  "total_authored_files": 908,
-  "generated_at": "2026-12-16T17:10:54Z",
+  "total_authored_files": 960,
+  "generated_at": "2026-12-17T12:57:52Z",
   "languages": [
+    {
+      "name": "TypeScript",
+      "bytes": 1559912,
+      "files": 336,
+      "repo_count": 7,
+      "percent": 27.9,
+      "percent_int": 28
+    },
     {
       "name": "Python",
       "bytes": 1546968,
       "files": 245,
       "repo_count": 8,
-      "percent": 29.3,
-      "percent_int": 29
+      "percent": 27.7,
+      "percent_int": 28
     },
     {
       "name": "Go",
       "bytes": 1409008,
       "files": 207,
       "repo_count": 1,
-      "percent": 26.7,
-      "percent_int": 27
-    },
-    {
-      "name": "TypeScript",
-      "bytes": 1275403,
-      "files": 288,
-      "repo_count": 6,
-      "percent": 24.1,
-      "percent_int": 24
+      "percent": 25.2,
+      "percent_int": 25
     },
     {
       "name": "JavaScript",
-      "bytes": 749842,
-      "files": 128,
-      "repo_count": 8,
-      "percent": 14.2,
+      "bytes": 758250,
+      "files": 130,
+      "repo_count": 9,
+      "percent": 13.6,
       "percent_int": 14
     },
     {
       "name": "HTML/CSS",
-      "bytes": 244107,
-      "files": 15,
-      "repo_count": 8,
+      "bytes": 256029,
+      "files": 17,
+      "repo_count": 9,
       "percent": 4.6,
       "percent_int": 5
     },
@@ -53,7 +53,7 @@
       "bytes": 56718,
       "files": 24,
       "repo_count": 4,
-      "percent": 1.1,
+      "percent": 1.0,
       "percent_int": 1
     }
   ],
@@ -198,6 +198,11 @@
   ],
   "comets": [
     {
+      "repo": "RustyDisk",
+      "language": "TypeScript",
+      "pushed_at": "2026-12-17"
+    },
+    {
       "repo": "mahi-portfolio",
       "language": "Python",
       "pushed_at": "2026-12-10"
@@ -206,21 +211,16 @@
       "repo": "limitless-claude",
       "language": "JavaScript",
       "pushed_at": "2026-12-10"
-    },
-    {
-      "repo": "orchestra-workflow",
-      "language": "JavaScript",
-      "pushed_at": "2026-12-10"
     }
   ],
   "cadence": {
-    "commits_sampled": 270,
+    "commits_sampled": 273,
     "ist_hours": [
       29,
       26,
-      10,
+      11,
       6,
-      5,
+      6,
       4,
       0,
       0,
@@ -234,7 +234,7 @@
       15,
       9,
       11,
-      13,
+      14,
       7,
       6,
       13,
@@ -252,11 +252,11 @@
       },
       {
         "day": "Wed",
-        "count": 45
+        "count": 47
       },
       {
         "day": "Thu",
-        "count": 37
+        "count": 38
       },
       {
         "day": "Fri",
@@ -272,7 +272,7 @@
       }
     ],
     "peak_hour_ist": 0,
-    "night_commits": 110,
+    "night_commits": 111,
     "day_commits": 124,
     "top_day": "Tue"
   }
